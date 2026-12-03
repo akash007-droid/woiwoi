@@ -1,0 +1,11 @@
+# Interactive Date Surprise
+
+Run `python server.py` from this directory (Python 3.10+; no runtime packages). Open `http://127.0.0.1:8000`. Use the Sender Studio screen list or dropdown to edit every text field and replace any photo across all nine content pages and nine transitions. Click **Save surprise** when ready. The editor is responsive on mobile and desktop. Keep the private edit link to reopen the editor. Send only the recipient link to your friend. The editor displays separate copyable links after the first save. **Open saved screen** previews the currently selected screen after saving.
+
+The server stores overrides and photos in SQLite. The recipient pages use the exported designs, with navigation rewritten to stay inside the current surprise. All nine content pages and all nine transition screens have editable copy; each content page has photo slots. The invitation details carry into the finale. The quiz questions, options, and correct answers are editable. Recipient game state and any prototype reply notes are not submitted to the backend.
+
+API: `GET /api/schema` lists fields; `POST /api/surprise` creates a surprise from a JSON object keyed by field ID; `GET` and `PUT /api/surprise/{id}` require the edit secret as a Bearer token. PUT replaces the complete set of overrides. Photos are JPEG, PNG, or WebP data URLs (editor limit 3 MB each, 24 MB total request). Default photos, fonts, and Tailwind styling may need internet access.
+
+To share across devices, deploy behind HTTPS on a host with persistent storage; the local address is only reachable on your computer. Set `HOST`, `PORT`, and `SURPRISE_DB` as needed for hosting. Before allowing public sign-ups, add request rate limits, storage quotas, and an access/deletion policy. Treat both links as sensitive and back up the database. The bundled server is a starter, not a hardened production deployment.
+
+The compiled templates and schema ship ready to run. To regenerate after editing the original export, install `beautifulsoup4` and run `python build.py`. Regeneration may change field IDs, so do not rebuild against a live database without migrating overrides.
