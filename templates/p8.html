@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{{p8_0}}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFF8F5',
+        'deep-burgundy': '#3D1E26',
+        'blush-pink': '#FCE8EC',
+        'gold-accent': '#D4AF37',
+        'rose-evening': '#E8A5B3',
+        'gold-tint': '#FFEFCC',
+        'rose-deep': '#854F5B',
+        'light-primary': '#3D1E26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE8EC',
+        'light-on-primary-container': '#3D1E26',
+        'light-secondary': '#854F5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8A5B3',
+        'light-on-secondary-container': '#3D1E26',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D4AF37',
+        'light-on-tertiary-container': '#241A00',
+        'light-surface': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE8EC',
+        'light-surface-container': '#F9DCE2',
+        'light-surface-container-high': '#F0DEE0',
+        'light-on-surface': '#3D1E26',
+        'light-on-surface-variant': '#613D45',
+        'light-outline': '#827476',
+        'light-outline-variant': '#D4C2C5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '500ms',
+        'heart-float': '3200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'heart-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'heart-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .perspective-1000 { perspective: 1000px; }
+    .flip-inner {
+      transform-style: preserve-3d;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+    .edit-active [data-editable] {
+      outline: 1.5px dashed #D4AF37;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="relative min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen" id="app-shell">
+<!-- Top Progress & Edit Mode Header -->
+<header class="relative z-10 flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<a aria-label="Previous page" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="/{{share}}/p7">
+<span aria-hidden="true" class="material-symbols-outlined text-body-lg">arrow_back</span>
+</a>
+<span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">{{p8_1}}</span>
+</div>
+<label class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant cursor-pointer" data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" style="display:none">
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Edit Mode</span>
+<button aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-light-outline-variant p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent" id="edit-mode-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change translate-x-0" id="edit-mode-thumb"></span>
+</button>
+</label>
+</div>
+<div aria-valuemax="9" aria-valuemin="1" aria-valuenow="8" class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar">
+<div class="h-full rounded-full bg-gold-accent" style="width: 88.88%;"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex flex-col gap-gutter-md py-gutter-md my-auto">
+<div class="text-center flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm uppercase tracking-widest text-rose-deep" data-design-text-token="label-sm">{{p8_2}}</span>
+<h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">{{p8_3}}</h1>
+</div>
+<!-- 3 Interactive 3D Flip-Cards -->
+<div class="flex flex-col gap-gutter-md">
+<!-- Flip Card 1 -->
+<div class="flip-card perspective-1000 w-full min-h-32 cursor-pointer" data-component-id="card-flip" data-component-type="card" data-component-variant="interactive" role="button" tabindex="0">
+<div class="flip-inner relative w-full min-h-32">
+<!-- Front -->
+<div class="flip-face absolute inset-0 rounded-xl bg-light-surface-container-low border border-gold-accent/50 p-gutter-md flex items-center justify-between shadow-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm uppercase text-rose-deep" data-design-text-token="label-sm">{{p8_4}}</span>
+<h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">{{p8_5}}</h2>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-gold-accent text-headline-md" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Back -->
+<div class="flip-face flip-back hidden absolute inset-0 rounded-xl bg-light-primary text-light-on-primary border border-gold-accent p-gutter-md flex flex-col justify-center gap-gutter-xs shadow-md">
+<span class="font-label text-label-sm uppercase text-gold-accent" data-design-text-token="label-sm">{{p8_6}}</span>
+<p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md" data-editable="p8-card-1">
+                {{p8_7}}
+              </p>
+</div>
+</div>
+</div>
+<!-- Flip Card 2 -->
+<div class="flip-card perspective-1000 w-full min-h-32 cursor-pointer" data-component-id="card-flip" data-component-type="card" data-component-variant="interactive" role="button" tabindex="0">
+<div class="flip-inner relative w-full min-h-32">
+<div class="flip-face absolute inset-0 rounded-xl bg-light-surface-container-low border border-gold-accent/50 p-gutter-md flex items-center justify-between shadow-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm uppercase text-rose-deep" data-design-text-token="label-sm">{{p8_8}}</span>
+<h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">{{p8_9}}</h2>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-gold-accent text-headline-md" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flip-face flip-back hidden absolute inset-0 rounded-xl bg-light-primary text-light-on-primary border border-gold-accent p-gutter-md flex flex-col justify-center gap-gutter-xs shadow-md">
+<span class="font-label text-label-sm uppercase text-gold-accent" data-design-text-token="label-sm">{{p8_10}}</span>
+<p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md" data-editable="p8-card-2">
+                {{p8_11}}
+              </p>
+</div>
+</div>
+</div>
+<!-- Flip Card 3 -->
+<div class="flip-card perspective-1000 w-full min-h-32 cursor-pointer" data-component-id="card-flip" data-component-type="card" data-component-variant="interactive" role="button" tabindex="0">
+<div class="flip-inner relative w-full min-h-32">
+<div class="flip-face absolute inset-0 rounded-xl bg-light-surface-container-low border border-gold-accent/50 p-gutter-md flex items-center justify-between shadow-sm">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm uppercase text-rose-deep" data-design-text-token="label-sm">{{p8_12}}</span>
+<h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">{{p8_13}}</h2>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-gold-accent text-headline-md" style="font-variation-settings: 'FILL' 1;">lock_open</span>
+</div>
+<div class="flip-face flip-back hidden absolute inset-0 rounded-xl bg-light-primary text-light-on-primary border border-gold-accent p-gutter-md flex flex-col justify-center gap-gutter-xs shadow-md">
+<span class="font-label text-label-sm uppercase text-gold-accent" data-design-text-token="label-sm">{{p8_14}}</span>
+<p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md" data-editable="p8-card-3">
+                {{p8_15}}
+              </p>
+</div>
+</div>
+</div>
+</div>
+<img alt="A photo from the sender" src="{{p8_17}}" style="display:block;max-width:90%;max-height:320px;object-fit:contain;margin:1rem auto;border-radius:12px"/></main>
+<!-- Bottom Action -->
+<footer class="relative z-10 pt-gutter-sm">
+<a class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-full bg-light-primary text-light-on-primary shadow-md hover:bg-rose-deep active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent transition-transform duration-state-change ease-state-change" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="/{{share}}/a9" id="next-btn">
+<span class="font-label text-label-lg" data-design-text-token="label-lg">{{p8_16}}</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md text-gold-accent">arrow_forward</span>
+</a>
+</footer>
+</div>
+<!-- Golden Seal Break Overlay -->
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 z-50 hidden bg-light-surface/90 flex items-center justify-center" id="seal-overlay">
+<div class="w-24 h-24 rounded-full bg-gold-accent text-light-on-tertiary-container flex items-center justify-center shadow-xl transition-transform duration-500 ease-out" id="seal-badge">
+<span class="material-symbols-outlined text-display-lg-mobile" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<script>
+    (function () {
+      const nextBtn = document.getElementById('next-btn');
+      const overlay = document.getElementById('seal-overlay');
+      const badge = document.getElementById('seal-badge');
+      nextBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const href = nextBtn.getAttribute('href');
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(function () {
+          badge.style.transform = 'scale(2.2)';
+          badge.style.opacity = '0';
+        });
+        setTimeout(function () { window.location.href = href; }, 480);
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      const shell = document.getElementById('app-shell');
+      const toggleBtn = document.getElementById('edit-mode-toggle');
+      const toggleThumb = document.getElementById('edit-mode-thumb');
+      const flipCards = document.querySelectorAll('.flip-card');
+      const editables = document.querySelectorAll('[data-editable]');
+
+      let isEdit = false;
+
+      flipCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (isEdit) return;
+          const flipped = card.classList.toggle('is-flipped');
+          card.querySelector('.flip-back').classList.toggle('hidden', !flipped);
+        });
+      });
+
+      editables.forEach(function (el) {
+        try {
+          const saved = localStorage.getItem('ll_' + el.dataset.editable);
+          if (saved) el.textContent = saved;
+        } catch (e) {}
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        isEdit = !isEdit;
+        toggleBtn.setAttribute('aria-checked', isEdit ? 'true' : 'false');
+        shell.classList.toggle('edit-active', isEdit);
+        toggleBtn.classList.toggle('bg-light-outline-variant', !isEdit);
+        toggleBtn.classList.toggle('bg-light-primary', isEdit);
+        toggleThumb.classList.toggle('translate-x-0', !isEdit);
+        toggleThumb.classList.toggle('translate-x-4', isEdit);
+        if (isEdit) {
+          flipCards.forEach(function (c) {
+            c.classList.add('is-flipped');
+            c.querySelector('.flip-back').classList.remove('hidden');
+          });
+        }
+        editables.forEach(function (el) {
+          el.setAttribute('contenteditable', isEdit ? 'true' : 'false');
+        });
+      });
+
+      editables.forEach(function (el) {
+        el.addEventListener('input', function () {
+          try {
+            localStorage.setItem('ll_' + el.dataset.editable, el.textContent.trim());
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body></html>

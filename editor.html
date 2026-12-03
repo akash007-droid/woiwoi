@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Date Surprise Studio — Sender Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#38212b;--muted:#806b73;--rose:#a34d68;--rose2:#f8e8ed;--cream:#fffaf7;--line:#eedde1;--gold:#b58b45;--white:#fff;--shadow:0 14px 44px #57334112}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px 'DM Sans',sans-serif}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700}.mark{width:38px;height:38px;border-radius:13px;background:var(--rose2);display:grid;place-items:center;color:var(--rose);font-size:20px}
+.top small{color:var(--muted);font-weight:500}.wrap{max-width:1180px;margin:0 auto;padding:36px 22px 70px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.eyebrow{color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+h1{font:600 clamp(32px,5vw,48px) 'Playfair Display',serif;margin:8px 0}.sub{color:var(--muted);max-width:650px;line-height:1.65;margin:0}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 13px;color:var(--muted);font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.sidebar{padding:18px;position:sticky;top:85px}.side-title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin:4px 8px 12px}
+select,input,textarea,button{font:inherit}select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink)}
+.screen-list{display:grid;gap:5px;margin-top:14px;max-height:52vh;overflow:auto}
+.screen-btn{border:0;background:transparent;color:var(--muted);text-align:left;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:13px}
+.screen-btn:hover{background:var(--cream)}.screen-btn.active{background:var(--rose2);color:var(--rose);font-weight:700}
+.side-note{font-size:12px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding:14px 6px 2px;margin-top:15px}
+.editor{padding:clamp(18px,3vw,30px)}.editor-head{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+h2{font:600 24px 'Playfair Display',serif;margin:0}.count{font-size:12px;color:var(--muted)}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.field textarea,.field select,.field input[type=text]{width:100%;border:1px solid #eadde0;border-radius:9px;padding:10px 11px;color:var(--ink);background:#fffdfc;outline:none;resize:vertical}
+.field textarea:focus,.field input:focus,.field select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #a34d6814}
+.field textarea{min-height:42px;line-height:1.5}.photo-preview{display:block;max-width:100%;max-height:190px;object-fit:contain;border-radius:10px;margin:2px 0 10px;background:#faf4f3}
+.file-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.file-row input{max-width:100%;font-size:12px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;color:var(--rose);font-size:12px;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+button.primary{background:var(--rose);color:white;border:0;border-radius:11px;padding:12px 19px;font-weight:700;cursor:pointer}
+button.secondary{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}a{color:var(--rose);font-weight:600}
+#status{font-size:13px;color:var(--muted);min-height:20px;margin:13px 0 0}
+.share{margin-top:22px;padding:20px}.share h2{font-size:22px}.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.share label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}.share input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fffdfc;color:var(--ink);font-size:12px}
+.share small{display:block;color:var(--muted);line-height:1.55;margin-top:12px}
+.empty{padding:26px;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static}.screen-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:280px}.hero{align-items:start;flex-direction:column}.share-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.top{padding:12px 15px}.wrap{padding:25px 13px 50px}#fields{grid-template-columns:1fr}.field.full{grid-column:auto}.pill{white-space:normal}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="mark">♥</div><div>Date Surprise Studio<br><small>Sender workspace</small></div></div><div class="pill">✦ Your private creative space</div></header>
+<main class="wrap">
+  <div class="hero"><div><div class="eyebrow">Made with love, by you</div><h1>Build your date surprise</h1><p class="sub">Personalize every message, detail and photo across the whole experience. Save when you're happy, then send your friend the recipient link.</p></div><div class="pill">9 chapters · 9 transitions · your story</div></div>
+  <div class="layout">
+    <aside class="panel sidebar"><div class="side-title">Choose a screen</div><select id="screen-select" aria-label="Choose screen"></select><div id="screen-list" class="screen-list"></div><div class="side-note">Every screen has its own editable text and photo fields. Your changes are saved to one surprise.</div></aside>
+    <section class="panel editor"><div class="editor-head"><div><div class="eyebrow">Customize this screen</div><h2 id="screen-title">Your surprise</h2></div><div id="field-count" class="count"></div></div><div id="fields"><div class="empty">Loading your editor…</div></div>
+      <div class="actions"><button id="save" class="primary" disabled>Save surprise</button><button id="preview" class="secondary" hidden>Preview this screen ↗</button><span class="pill">Autosave is off · click Save</span></div><p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section id="links" class="panel share" hidden><div class="eyebrow">Ready to share</div><h2>Your two private links</h2><div class="share-grid"><div><label for="recipient">Recipient link — send this to your friend</label><input id="recipient" readonly><button class="mini" data-copy="recipient">Copy recipient link</button></div><div><label for="edit">Private sender edit link — keep this for yourself</label><input id="edit" readonly><button class="mini" data-copy="edit">Copy private edit link</button></div></div><small>Anyone with the recipient link can view the surprise. Anyone with your private edit link can change it, so don't share that one. Save the private edit link somewhere safe.</small></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), select=$('screen-select'), list=$('screen-list'), fields=$('fields'), save=$('save'), status=$('status');
+let schema,values={},pending=0;
+let [id,secret]=location.hash.slice(1).split('.');
+const endpoint=()=>'/api/surprise'+(id?'/'+id:'');
+const headers=()=>({'Content-Type':'application/json',...(secret?{Authorization:'Bearer '+secret}:{})});
+async function request(url,opts){const r=await fetch(url,opts);let data={};try{data=await r.json()}catch{}if(!r.ok)throw Error(data.error||'Request failed');return data}
+function updateLinks(){if(!id)return;$('links').hidden=false;$('recipient').value=location.origin+'/'+id+'/a1';$('edit').value=location.origin+'/#'+id+'.'+secret;$('preview').hidden=false;$('preview').onclick=()=>window.open('/'+id+'/'+select.value,'_blank','noopener')}
+function choose(key){select.value=key;draw()}
+function buildNavigation(){
+ select.replaceChildren();list.replaceChildren();
+ for(let i=1;i<=9;i++){
+  for(const key of ['p'+i,'a'+i]){
+   const title=schema[key].title;select.add(new Option(title,key));
+   const b=document.createElement('button');b.className='screen-btn';b.type='button';b.textContent=(key[0]==='p'?'Chapter ':'Transition ')+i+' · '+title.replace(/^(Page|Animation) \d+ /,'');b.dataset.key=key;b.onclick=()=>choose(key);list.append(b);
+  }
+ }
+}
+function draw(){
+ if(!schema)return;const key=select.value,screen=schema[key];fields.replaceChildren();$('screen-title').textContent=screen.title;$('field-count').textContent=screen.fields.length+' editable items';updateLinks();
+ [...list.children].forEach(b=>b.classList.toggle('active',b.dataset.key===key));
+ for(const f of screen.fields){
+  const wrap=document.createElement('div');wrap.className='field'+(f.kind==='image'?' full':'');
+  const label=document.createElement('label');label.textContent=f.label||'Content';wrap.append(label);
+  const value=values[f.id]??f.value;
+  if(f.kind==='image'){
+   if(value){const img=document.createElement('img');img.className='photo-preview';img.src=value;img.alt='Current photo preview';wrap.append(img)}
+   const row=document.createElement('div');row.className='file-row';
+   const input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.setAttribute('aria-label','Replace '+(f.label||'photo'));
+   input.onchange=()=>{const file=input.files[0];if(!file)return;if(file.size>3000000||!['image/jpeg','image/png','image/webp'].includes(file.type)){status.textContent='Choose a JPEG, PNG or WebP image under 3 MB.';input.value='';return}
+    const reader=new FileReader();pending++;save.disabled=true;reader.onload=()=>{values[f.id]=reader.result;status.textContent='Photo ready — save your surprise to publish it.';draw()};reader.onerror=()=>status.textContent='Could not read that image.';reader.onloadend=()=>{pending--;save.disabled=!!pending};reader.readAsDataURL(file)};
+   row.append(input);const reset=document.createElement('button');reset.type='button';reset.className='mini';reset.textContent='Restore original';reset.onclick=()=>{delete values[f.id];draw()};row.append(reset);wrap.append(row);
+  }else{
+   const input=document.createElement(f.kind==='choice'?'select':'textarea');
+   if(f.kind==='choice'){['1','2','3'].forEach(n=>input.add(new Option('Option '+n,n)))}else{input.rows=value.length>90?4:value.length>45?3:1;input.maxLength=3000}
+   input.value=value;input.oninput=()=>{values[f.id]=input.value};wrap.append(input);
+  }
+  fields.append(wrap);
+ }
+}
+select.onchange=draw;
+save.onclick=async()=>{save.disabled=true;status.textContent='Saving your surprise…';try{const data=await request(endpoint(),{method:id?'PUT':'POST',headers:headers(),body:JSON.stringify(values)});if(!id){id=data.id;secret=data.secret;history.replaceState(null,'','/#'+id+'.'+secret)}updateLinks();status.textContent='Saved successfully. Your recipient link is ready to share.';}catch(e){status.textContent='Could not save: '+e.message;}finally{save.disabled=!!pending}};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const input=$(b.dataset.copy);try{await navigator.clipboard.writeText(input.value);status.textContent=b.dataset.copy==='recipient'?'Recipient link copied.':'Private edit link copied.'}catch{input.select();status.textContent='Select and copy the link from the field.'}});
+(async()=>{try{schema=await request('/api/schema');if(id){values=await request(endpoint(),{headers:headers()})}buildNavigation();select.value='p1';draw();save.disabled=false}catch(e){$('fields').innerHTML='<div class="empty">The editor could not load: '+e.message+'</div>';status.textContent='Check that the server is running and open this page from your app URL.'}})();
+</script></body></html>

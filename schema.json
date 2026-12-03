@@ -1,0 +1,1298 @@
+{
+  "a1": {
+    "title": "Animation 1 Gift Ribbon Unwrap",
+    "fields": [
+      {
+        "id": "a1_0",
+        "kind": "text",
+        "value": "Animation 1 — Gift Ribbon Unwrap | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a1_1",
+        "kind": "text",
+        "value": "Transition 1",
+        "label": "Text"
+      },
+      {
+        "id": "a1_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a1_3",
+        "kind": "text",
+        "value": "Tap to Unwrap Your Gift",
+        "label": "Text"
+      },
+      {
+        "id": "a1_4",
+        "kind": "text",
+        "value": "Untie the satin ribbon to begin the surprise.",
+        "label": "Text"
+      },
+      {
+        "id": "a1_5",
+        "kind": "text",
+        "value": "Unwrapped!",
+        "label": "Text"
+      },
+      {
+        "id": "a1_6",
+        "kind": "text",
+        "value": "Enter Chapter 1",
+        "label": "Text"
+      }
+    ]
+  },
+  "a2": {
+    "title": "Animation 2 Tap To Open Door",
+    "fields": [
+      {
+        "id": "a2_0",
+        "kind": "text",
+        "value": "Animation 2 — Tap to Open Door | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a2_1",
+        "kind": "text",
+        "value": "Transition 2",
+        "label": "Text"
+      },
+      {
+        "id": "a2_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a2_3",
+        "kind": "text",
+        "value": "Tap to Open the Door",
+        "label": "Text"
+      },
+      {
+        "id": "a2_4",
+        "kind": "text",
+        "value": "Your golden invitation is waiting right behind these doors.",
+        "label": "Text"
+      },
+      {
+        "id": "a2_5",
+        "kind": "text",
+        "value": "Date Invitation",
+        "label": "Text"
+      },
+      {
+        "id": "a2_6",
+        "kind": "text",
+        "value": "Open Date Invitation",
+        "label": "Text"
+      }
+    ]
+  },
+  "a3": {
+    "title": "Animation 3 Golden Ticket Tear",
+    "fields": [
+      {
+        "id": "a3_0",
+        "kind": "text",
+        "value": "Animation 3 — Golden Ticket Tear | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a3_1",
+        "kind": "text",
+        "value": "Transition 3",
+        "label": "Text"
+      },
+      {
+        "id": "a3_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a3_3",
+        "kind": "text",
+        "value": "Tap to Tear Your Ticket",
+        "label": "Text"
+      },
+      {
+        "id": "a3_4",
+        "kind": "text",
+        "value": "Validate your VIP pass to unlock the mystery envelopes.",
+        "label": "Text"
+      },
+      {
+        "id": "a3_5",
+        "kind": "text",
+        "value": "Admit One Queen",
+        "label": "Text"
+      },
+      {
+        "id": "a3_6",
+        "kind": "text",
+        "value": "Tap Stub to Tear",
+        "label": "Text"
+      },
+      {
+        "id": "a3_7",
+        "kind": "text",
+        "value": "Continue to Mini-Game",
+        "label": "Text"
+      }
+    ]
+  },
+  "a4": {
+    "title": "Animation 4 Flip To Unlock",
+    "fields": [
+      {
+        "id": "a4_0",
+        "kind": "text",
+        "value": "Animation 4 — Flip to Unlock | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a4_1",
+        "kind": "text",
+        "value": "Transition 4",
+        "label": "Text"
+      },
+      {
+        "id": "a4_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a4_3",
+        "kind": "text",
+        "value": "Flip to Unlock",
+        "label": "Text"
+      },
+      {
+        "id": "a4_4",
+        "kind": "text",
+        "value": "Tap the keepsake card to turn it over and unlock Chapter 4.",
+        "label": "Text"
+      },
+      {
+        "id": "a4_5",
+        "kind": "text",
+        "value": "Tap to Flip",
+        "label": "Text"
+      },
+      {
+        "id": "a4_6",
+        "kind": "text",
+        "value": "Unlocked!",
+        "label": "Text"
+      },
+      {
+        "id": "a4_7",
+        "kind": "text",
+        "value": "Continue to Chapter 4",
+        "label": "Text"
+      }
+    ]
+  },
+  "a5": {
+    "title": "Animation 5 Heart Veil Bloom",
+    "fields": [
+      {
+        "id": "a5_0",
+        "kind": "text",
+        "value": "Animation 5 — Heart Veil Bloom | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a5_1",
+        "kind": "text",
+        "value": "Transition 5",
+        "label": "Text"
+      },
+      {
+        "id": "a5_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a5_3",
+        "kind": "text",
+        "value": "Tap to Bloom Memories",
+        "label": "Text"
+      },
+      {
+        "id": "a5_4",
+        "kind": "text",
+        "value": "Send a pulse of warmth to open our shared photo album.",
+        "label": "Text"
+      },
+      {
+        "id": "a5_5",
+        "kind": "text",
+        "value": "Open Memory Album",
+        "label": "Text"
+      }
+    ]
+  },
+  "a6": {
+    "title": "Animation 6 3D Page Turn",
+    "fields": [
+      {
+        "id": "a6_0",
+        "kind": "text",
+        "value": "Animation 6 — 3D Page Turn | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a6_1",
+        "kind": "text",
+        "value": "Transition 6",
+        "label": "Text"
+      },
+      {
+        "id": "a6_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a6_3",
+        "kind": "text",
+        "value": "Tap to Turn the Page",
+        "label": "Text"
+      },
+      {
+        "id": "a6_4",
+        "kind": "text",
+        "value": "Flip to the next chapter for our couple's quiz.",
+        "label": "Text"
+      },
+      {
+        "id": "a6_5",
+        "kind": "text",
+        "value": "Chapter VI",
+        "label": "Text"
+      },
+      {
+        "id": "a6_6",
+        "kind": "text",
+        "value": "Start Couple's Quiz",
+        "label": "Text"
+      }
+    ]
+  },
+  "a7": {
+    "title": "Animation 7 Evening Curtain Draw",
+    "fields": [
+      {
+        "id": "a7_0",
+        "kind": "text",
+        "value": "Animation 7 — Evening Curtain Draw | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a7_1",
+        "kind": "text",
+        "value": "Transition 7",
+        "label": "Text"
+      },
+      {
+        "id": "a7_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a7_3",
+        "kind": "text",
+        "value": "Tap to Draw the Curtain",
+        "label": "Text"
+      },
+      {
+        "id": "a7_4",
+        "kind": "text",
+        "value": "Step into the evening mood for Chapter 7.",
+        "label": "Text"
+      },
+      {
+        "id": "a7_5",
+        "kind": "text",
+        "value": "After Hours",
+        "label": "Text"
+      },
+      {
+        "id": "a7_6",
+        "kind": "text",
+        "value": "Enter Evening Mode",
+        "label": "Text"
+      }
+    ]
+  },
+  "a8": {
+    "title": "Animation 8 Blush Sparkle Portal",
+    "fields": [
+      {
+        "id": "a8_0",
+        "kind": "text",
+        "value": "Animation 8 — Blush Sparkle Portal | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a8_1",
+        "kind": "text",
+        "value": "Transition 8",
+        "label": "Text"
+      },
+      {
+        "id": "a8_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a8_3",
+        "kind": "text",
+        "value": "Tap to Reveal Playful Dares",
+        "label": "Text"
+      },
+      {
+        "id": "a8_4",
+        "kind": "text",
+        "value": "Three secret flip-cards are waiting for your tap.",
+        "label": "Text"
+      },
+      {
+        "id": "a8_5",
+        "kind": "text",
+        "value": "Open Flip-Cards",
+        "label": "Text"
+      }
+    ]
+  },
+  "a9": {
+    "title": "Animation 9 Golden Wax Seal Break",
+    "fields": [
+      {
+        "id": "a9_0",
+        "kind": "text",
+        "value": "Animation 9 — Golden Wax Seal Break | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "a9_1",
+        "kind": "text",
+        "value": "Final Transition",
+        "label": "Text"
+      },
+      {
+        "id": "a9_2",
+        "kind": "text",
+        "value": "Skip",
+        "label": "Text"
+      },
+      {
+        "id": "a9_3",
+        "kind": "text",
+        "value": "Tap to Break the Golden Seal",
+        "label": "Text"
+      },
+      {
+        "id": "a9_4",
+        "kind": "text",
+        "value": "One last tap to reveal the grand finale.",
+        "label": "Text"
+      },
+      {
+        "id": "a9_5",
+        "kind": "text",
+        "value": "Open Grand Finale",
+        "label": "Text"
+      }
+    ]
+  },
+  "p1": {
+    "title": "Page 1 Welcome",
+    "fields": [
+      {
+        "id": "p1_0",
+        "kind": "text",
+        "value": "Page 1 — Welcome | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p1_1",
+        "kind": "text",
+        "value": "Page 1 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p1_2",
+        "kind": "text",
+        "value": "Upload Her Photo",
+        "label": "Text"
+      },
+      {
+        "id": "p1_3",
+        "kind": "text",
+        "value": "My favorite smile",
+        "label": "Text"
+      },
+      {
+        "id": "p1_4",
+        "kind": "text",
+        "value": "For My Favorite Person",
+        "label": "Text"
+      },
+      {
+        "id": "p1_5",
+        "kind": "text",
+        "value": "I put together a little surprise just for you—nine tiny chapters of us, a few secrets, and a date waiting at the end.",
+        "label": "Text"
+      },
+      {
+        "id": "p1_6",
+        "kind": "text",
+        "value": "Tap to Open Door",
+        "label": "Text"
+      },
+      {
+        "id": "p1_7",
+        "kind": "image",
+        "value": "https://lh3.googleusercontent.com/aida/ALJJyrD5XQO4ibMGz5wS2gIqoZLZ5TyWF3Xg8bnxHit6RT9clJQs4n3klVJwE7F15u6liGI4k4Bxu7YbIJXIrvqaHao94RtGPaB92HrL6FpZAY199DkDZhqKF_z5sqHHiA1VC2_KRGdiv5-0fzrpvJQGBtpiW6oDTB_LUavPmgSsQRz0U0hBqOSfbZhKmKSP12ivxZUo82APGVDjQgOCCf7HLA4byMczuGm8NYJ3zoMfOLFsM2IBCoaSL2WTow",
+        "label": "Portrait of my favorite person"
+      }
+    ]
+  },
+  "p2": {
+    "title": "Page 2 Date Invitation",
+    "fields": [
+      {
+        "id": "p2_0",
+        "kind": "text",
+        "value": "Page 2 — Date Invitation | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p2_1",
+        "kind": "text",
+        "value": "Page 2 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p2_2",
+        "kind": "text",
+        "value": "Save the Evening",
+        "label": "Text"
+      },
+      {
+        "id": "p2_3",
+        "kind": "text",
+        "value": "Your Golden Ticket",
+        "label": "Text"
+      },
+      {
+        "id": "p2_4",
+        "kind": "text",
+        "value": "Admit Two",
+        "label": "Text"
+      },
+      {
+        "id": "p2_5",
+        "kind": "text",
+        "value": "VIP Date",
+        "label": "Text"
+      },
+      {
+        "id": "p2_6",
+        "kind": "text",
+        "value": "Date",
+        "label": "Text"
+      },
+      {
+        "id": "p2_7",
+        "kind": "text",
+        "value": "Saturday, Dec 14",
+        "label": "Text"
+      },
+      {
+        "id": "p2_8",
+        "kind": "text",
+        "value": "Time",
+        "label": "Text"
+      },
+      {
+        "id": "p2_9",
+        "kind": "text",
+        "value": "7:30 PM",
+        "label": "Text"
+      },
+      {
+        "id": "p2_10",
+        "kind": "text",
+        "value": "Location",
+        "label": "Text"
+      },
+      {
+        "id": "p2_11",
+        "kind": "text",
+        "value": "Bistro Lumière",
+        "label": "Text"
+      },
+      {
+        "id": "p2_12",
+        "kind": "text",
+        "value": "Dress Code",
+        "label": "Text"
+      },
+      {
+        "id": "p2_13",
+        "kind": "text",
+        "value": "Cozy Chic",
+        "label": "Text"
+      },
+      {
+        "id": "p2_14",
+        "kind": "text",
+        "value": "Countdown to Us",
+        "label": "Text"
+      },
+      {
+        "id": "p2_15",
+        "kind": "text",
+        "value": "12",
+        "label": "Text"
+      },
+      {
+        "id": "p2_16",
+        "kind": "text",
+        "value": "Days",
+        "label": "Text"
+      },
+      {
+        "id": "p2_17",
+        "kind": "text",
+        "value": "09",
+        "label": "Text"
+      },
+      {
+        "id": "p2_18",
+        "kind": "text",
+        "value": "Hrs",
+        "label": "Text"
+      },
+      {
+        "id": "p2_19",
+        "kind": "text",
+        "value": "42",
+        "label": "Text"
+      },
+      {
+        "id": "p2_20",
+        "kind": "text",
+        "value": "Min",
+        "label": "Text"
+      },
+      {
+        "id": "p2_21",
+        "kind": "text",
+        "value": "18",
+        "label": "Text"
+      },
+      {
+        "id": "p2_22",
+        "kind": "text",
+        "value": "Sec",
+        "label": "Text"
+      },
+      {
+        "id": "p2_23",
+        "kind": "text",
+        "value": "Change Date Photo",
+        "label": "Text"
+      },
+      {
+        "id": "p2_24",
+        "kind": "text",
+        "value": "Next",
+        "label": "Text"
+      },
+      {
+        "id": "p2_25",
+        "kind": "image",
+        "value": "https://lh3.googleusercontent.com/aida/ALJJyrDvPDdvNFhDQlY3gcsLTXP7C5Cvxz1FJYyLDa4wvj9sTS5vvAZEs--F290PMg0_2XLTUHw0x1atFt0apgEc-lXUABsCg7cSZ3nBq7X8vCWFK1mfNraX_AMIBjD6ZUpZMwj5ITC_YTWZOhszmN8d_h-HSxHkkzgLbk2xiFc2IeVOtLNwKkDpZpkv6vp76Y9c8E2E9fecjMjowxjW3mL0z9WwJKrarUl1s0omXw4tcjFVy_yQEQ0vhMwxiYMSuQ0",
+        "label": "Candlelit dinner table for two"
+      }
+    ]
+  },
+  "p3": {
+    "title": "Page 3 Happy Mini Game",
+    "fields": [
+      {
+        "id": "p3_0",
+        "kind": "text",
+        "value": "Page 3 — Happy Mini-Game | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p3_1",
+        "kind": "text",
+        "value": "Page 3 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p3_2",
+        "kind": "text",
+        "value": "A Little Treat",
+        "label": "Text"
+      },
+      {
+        "id": "p3_3",
+        "kind": "text",
+        "value": "Pick a Mystery Envelope",
+        "label": "Text"
+      },
+      {
+        "id": "p3_4",
+        "kind": "text",
+        "value": "Tap any sealed envelope below to claim a special perk for our date night.",
+        "label": "Text"
+      },
+      {
+        "id": "p3_5",
+        "kind": "text",
+        "value": "Tap to Unseal",
+        "label": "Text"
+      },
+      {
+        "id": "p3_6",
+        "kind": "text",
+        "value": "Favorite Dessert",
+        "label": "Text"
+      },
+      {
+        "id": "p3_7",
+        "kind": "text",
+        "value": "Warm chocolate soufflé or whatever sweet craving wins tonight.",
+        "label": "Text"
+      },
+      {
+        "id": "p3_8",
+        "kind": "text",
+        "value": "Mystery Envelope I",
+        "label": "Text"
+      },
+      {
+        "id": "p3_9",
+        "kind": "text",
+        "value": "Tap to Unseal",
+        "label": "Text"
+      },
+      {
+        "id": "p3_10",
+        "kind": "text",
+        "value": "Movie Pick",
+        "label": "Text"
+      },
+      {
+        "id": "p3_11",
+        "kind": "text",
+        "value": "You hold 100% veto power over the late-night cozy movie.",
+        "label": "Text"
+      },
+      {
+        "id": "p3_12",
+        "kind": "text",
+        "value": "Mystery Envelope II",
+        "label": "Text"
+      },
+      {
+        "id": "p3_13",
+        "kind": "text",
+        "value": "Tap to Unseal",
+        "label": "Text"
+      },
+      {
+        "id": "p3_14",
+        "kind": "text",
+        "value": "Long Hug",
+        "label": "Text"
+      },
+      {
+        "id": "p3_15",
+        "kind": "text",
+        "value": "Redeemable immediately upon arrival—no time limit allowed.",
+        "label": "Text"
+      },
+      {
+        "id": "p3_16",
+        "kind": "text",
+        "value": "Mystery Envelope III",
+        "label": "Text"
+      },
+      {
+        "id": "p3_17",
+        "kind": "text",
+        "value": "Flip to Unlock Next",
+        "label": "Text"
+      },
+      {
+        "id": "p3_18",
+        "kind": "text",
+        "value": "Chapter Unlocked",
+        "label": "Text"
+      },
+      {
+        "id": "p3_19",
+        "kind": "image",
+        "value": "",
+        "label": "Optional page photo"
+      }
+    ]
+  },
+  "p4": {
+    "title": "Page 4 Relationship Line 1",
+    "fields": [
+      {
+        "id": "p4_0",
+        "kind": "text",
+        "value": "Page 4 — Relationship Line 1 | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p4_1",
+        "kind": "text",
+        "value": "Page 4 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p4_2",
+        "kind": "text",
+        "value": "Change Candid Photo",
+        "label": "Text"
+      },
+      {
+        "id": "p4_3",
+        "kind": "text",
+        "value": "“You have this quiet magic of turning ordinary Tuesday mornings into my favorite part of the week.”",
+        "label": "Text"
+      },
+      {
+        "id": "p4_4",
+        "kind": "text",
+        "value": "Even the smallest errands feel lighter just because you're next to me.",
+        "label": "Text"
+      },
+      {
+        "id": "p4_5",
+        "kind": "text",
+        "value": "Tap for Heart Burst",
+        "label": "Text"
+      },
+      {
+        "id": "p4_6",
+        "kind": "text",
+        "value": "Next",
+        "label": "Text"
+      },
+      {
+        "id": "p4_7",
+        "kind": "image",
+        "value": "https://lh3.googleusercontent.com/aida/ALJJyrCUpXkQ2rNmEXzITQrNHTaEL5vunM4lXNdYsZ2-SrNqZA7GduV--GZdMrt0KgfEJg5YRELCOKr4mWLGY2xCc9v83cBuCId7rkbXIpeMehZF0_Vgn_77J9ymBDPhb1Wf2-Ft95Xszm8gVBQ6hvV4I8YeCimp8KyDjMaXvh8gC9BPKJWTtaSn-gJhs-694OLjVMkPMcdZ3yAsm4GL1ajs1emN4k3C-RhPcgGGMH1WSsyEltyf7yeYS_lWt8_2-w",
+        "label": "Candid laugh over morning coffee"
+      }
+    ]
+  },
+  "p5": {
+    "title": "Page 5 Relationship Line 2",
+    "fields": [
+      {
+        "id": "p5_0",
+        "kind": "text",
+        "value": "Page 5 — Relationship Line 2 | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p5_1",
+        "kind": "text",
+        "value": "Page 5 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p5_2",
+        "kind": "text",
+        "value": "Golden walks",
+        "label": "Text"
+      },
+      {
+        "id": "p5_3",
+        "kind": "text",
+        "value": "Sunset picnics",
+        "label": "Text"
+      },
+      {
+        "id": "p5_4",
+        "kind": "text",
+        "value": "Growing Together",
+        "label": "Text"
+      },
+      {
+        "id": "p5_5",
+        "kind": "text",
+        "value": "“Every season with you feels like my favorite chapter—and we haven't even written the best ones yet.”",
+        "label": "Text"
+      },
+      {
+        "id": "p5_6",
+        "kind": "text",
+        "value": "Leave me a sweet note back",
+        "label": "Text"
+      },
+      {
+        "id": "p5_7",
+        "kind": "text",
+        "value": "Saved",
+        "label": "Text"
+      },
+      {
+        "id": "p5_8",
+        "kind": "text",
+        "value": "Next",
+        "label": "Text"
+      },
+      {
+        "id": "p5_9",
+        "kind": "text",
+        "value": "Write a little thought for me...",
+        "label": "Input hint"
+      },
+      {
+        "id": "p5_10",
+        "kind": "image",
+        "value": "https://lh3.googleusercontent.com/aida/ALJJyrB7BcqOZ-Jtwndwyn5kK7nfhQWEbbx9_8vnsGo8B9MeDbOWh4kuo56PrXO-PZMq3FzL34B9Whv0ZhPdyYTJeBm6nR_F0poOxLZxk-6HO7-EhaCehIAlijj352fhF4vtfnTc7OpezBJ7zUCCA9nDkSRbHSIyUaICSGk8kEILSCGbmLfBG8LFyWjMdSBcKcoC6vaLuPkUYLKyAFPvtiXrnhPisIv3t4VBGcb1lUg97R0Di87R0Db1HmxCDlfI",
+        "label": "Walking hand in hand"
+      },
+      {
+        "id": "p5_11",
+        "kind": "image",
+        "value": "https://lh3.googleusercontent.com/aida/ALJJyrDDcaf_Wn7KvrYEhtp5e3Kf74prOQuWD941-YyHxJytyNC9ux0mC0xw2_qsAJG1YqKy_Uld14d112JlRiqUJe3r8z4fgdSwWIs0Fqon_UZ7i1EBPfkl8I9PGMwQI9I22uNx6Rr7XGQur8EYUoTkyOBYahph2ukCYkJf-3ulGMM1hMb7EUcyo0wUnl3ZSRsgJ5q7i8BQMQvvrib8RGsb5nygOPw4N85ihYu6GsGl7BHlPaW5-9tk987OKdvfQmA",
+        "label": "Sunset picnic together"
+      }
+    ]
+  },
+  "p6": {
+    "title": "Page 6 Relationship Quiz Line 3",
+    "fields": [
+      {
+        "id": "p6_0",
+        "kind": "text",
+        "value": "Page 6 — Relationship Quiz & Line 3 | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p6_1",
+        "kind": "text",
+        "value": "Page 6 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p6_2",
+        "kind": "text",
+        "value": "How Well Do You Know Us?",
+        "label": "Text"
+      },
+      {
+        "id": "p6_3",
+        "kind": "text",
+        "value": "Couple's Mini Quiz",
+        "label": "Text"
+      },
+      {
+        "id": "p6_4",
+        "kind": "text",
+        "value": "Affirmation Unlocked",
+        "label": "Text"
+      },
+      {
+        "id": "p6_5",
+        "kind": "text",
+        "value": "“No matter the score, choosing you is the easiest answer I've ever known.”",
+        "label": "Text"
+      },
+      {
+        "id": "p6_6",
+        "kind": "text",
+        "value": "Next",
+        "label": "Text"
+      },
+      {
+        "id": "p6_7",
+        "kind": "image",
+        "value": "",
+        "label": "Optional page photo"
+      },
+      {
+        "id": "p6_8",
+        "kind": "js",
+        "value": "What is our undefeated Sunday morning ritual?",
+        "label": "Quiz question"
+      },
+      {
+        "id": "p6_9",
+        "kind": "js",
+        "value": "Iced lattes & pastry runs",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_10",
+        "kind": "js",
+        "value": "Sleeping in past noon",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_11",
+        "kind": "js",
+        "value": "Marathon playlist drives",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_12",
+        "kind": "js",
+        "value": "Who always steals the warm side of the blanket?",
+        "label": "Quiz question"
+      },
+      {
+        "id": "p6_13",
+        "kind": "js",
+        "value": "Definitely me",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_14",
+        "kind": "js",
+        "value": "Definitely you (and I let you)",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_15",
+        "kind": "js",
+        "value": "We share it evenly",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_16",
+        "kind": "js",
+        "value": "What's my favorite thing about our dates?",
+        "label": "Quiz question"
+      },
+      {
+        "id": "p6_17",
+        "kind": "js",
+        "value": "The dessert menu",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_18",
+        "kind": "js",
+        "value": "Getting dressed up",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_19",
+        "kind": "js",
+        "value": "Your laugh across the table",
+        "label": "Quiz answer"
+      },
+      {
+        "id": "p6_20",
+        "kind": "choice",
+        "value": "1",
+        "label": "Correct answer (1–3)"
+      },
+      {
+        "id": "p6_21",
+        "kind": "choice",
+        "value": "2",
+        "label": "Correct answer (1–3)"
+      },
+      {
+        "id": "p6_22",
+        "kind": "choice",
+        "value": "3",
+        "label": "Correct answer (1–3)"
+      }
+    ]
+  },
+  "p7": {
+    "title": "Page 7 Flirty Line 1",
+    "fields": [
+      {
+        "id": "p7_0",
+        "kind": "text",
+        "value": "Page 7 — Flirty Line 1 | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p7_1",
+        "kind": "text",
+        "value": "Page 7 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p7_2",
+        "kind": "text",
+        "value": "Change Evening Photo",
+        "label": "Text"
+      },
+      {
+        "id": "p7_3",
+        "kind": "text",
+        "value": "After Hours",
+        "label": "Text"
+      },
+      {
+        "id": "p7_4",
+        "kind": "text",
+        "value": "“Fair warning: I still get butterflies every time you walk into the room.”",
+        "label": "Text"
+      },
+      {
+        "id": "p7_5",
+        "kind": "text",
+        "value": "Blush Meter",
+        "label": "Text"
+      },
+      {
+        "id": "p7_6",
+        "kind": "text",
+        "value": "85% · Rosy",
+        "label": "Text"
+      },
+      {
+        "id": "p7_7",
+        "kind": "text",
+        "value": "Sweet",
+        "label": "Text"
+      },
+      {
+        "id": "p7_8",
+        "kind": "text",
+        "value": "Speechless",
+        "label": "Text"
+      },
+      {
+        "id": "p7_9",
+        "kind": "text",
+        "value": "Next",
+        "label": "Text"
+      },
+      {
+        "id": "p7_10",
+        "kind": "image",
+        "value": "https://lh3.googleusercontent.com/aida/ALJJyrAlplPZ_B2neOkjMvVNnfQuSPaiMaJaAsdFwBg0_BayGcH0Q_zOOfOArmGUpdfQ3N2ZdxQky77VfG1DLynxmNor4yAXmSV7JdPAgclHvnaypSv4J11moeWZLt5qnTPG7gpOgw75kIPI1zsmKXbPkkgJGl4xU7JjSSXw8dfL5Rer8tWw-xJ62FQ0UVuJXTnCcvL7YHtJh-drhBbShuddNXOzbVhd198cxxQE1BA6AKZmZ2BoNgaZdqaUeq8jlMXT",
+        "label": "Evening portrait in candlelight"
+      }
+    ]
+  },
+  "p8": {
+    "title": "Page 8 Flirty Flip Cards",
+    "fields": [
+      {
+        "id": "p8_0",
+        "kind": "text",
+        "value": "Page 8 — Flirty Flip-Cards | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p8_1",
+        "kind": "text",
+        "value": "Page 8 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p8_2",
+        "kind": "text",
+        "value": "Playful Dares",
+        "label": "Text"
+      },
+      {
+        "id": "p8_3",
+        "kind": "text",
+        "value": "Tap to Flip Each Card",
+        "label": "Text"
+      },
+      {
+        "id": "p8_4",
+        "kind": "text",
+        "value": "Card 01",
+        "label": "Text"
+      },
+      {
+        "id": "p8_5",
+        "kind": "text",
+        "value": "Tap if you're cute",
+        "label": "Text"
+      },
+      {
+        "id": "p8_6",
+        "kind": "text",
+        "value": "Date Dare",
+        "label": "Text"
+      },
+      {
+        "id": "p8_7",
+        "kind": "text",
+        "value": "Confirmed. Now you owe me one slow dance before we leave the house.",
+        "label": "Text"
+      },
+      {
+        "id": "p8_8",
+        "kind": "text",
+        "value": "Card 02",
+        "label": "Text"
+      },
+      {
+        "id": "p8_9",
+        "kind": "text",
+        "value": "Tap if you miss me",
+        "label": "Text"
+      },
+      {
+        "id": "p8_10",
+        "kind": "text",
+        "value": "Flirty Line",
+        "label": "Text"
+      },
+      {
+        "id": "p8_11",
+        "kind": "text",
+        "value": "Good—because I've been counting down the hours until I can steal a kiss.",
+        "label": "Text"
+      },
+      {
+        "id": "p8_12",
+        "kind": "text",
+        "value": "Card 03",
+        "label": "Text"
+      },
+      {
+        "id": "p8_13",
+        "kind": "text",
+        "value": "Tap for a secret",
+        "label": "Text"
+      },
+      {
+        "id": "p8_14",
+        "kind": "text",
+        "value": "Secret Note",
+        "label": "Text"
+      },
+      {
+        "id": "p8_15",
+        "kind": "text",
+        "value": "My favorite part of the night isn't even on the invitation—it's just having you to myself.",
+        "label": "Text"
+      },
+      {
+        "id": "p8_16",
+        "kind": "text",
+        "value": "Next",
+        "label": "Text"
+      },
+      {
+        "id": "p8_17",
+        "kind": "image",
+        "value": "",
+        "label": "Optional page photo"
+      }
+    ]
+  },
+  "p9": {
+    "title": "Page 9 Flirty Finale Confirmation",
+    "fields": [
+      {
+        "id": "p9_0",
+        "kind": "text",
+        "value": "Page 9 — Flirty Finale & Confirmation | LoveLetter",
+        "label": "Text"
+      },
+      {
+        "id": "p9_1",
+        "kind": "text",
+        "value": "Page 9 of 9",
+        "label": "Text"
+      },
+      {
+        "id": "p9_2",
+        "kind": "text",
+        "value": "It's a Date",
+        "label": "Text"
+      },
+      {
+        "id": "p9_3",
+        "kind": "text",
+        "value": "Can't Wait to See You Look Incredible",
+        "label": "Text"
+      },
+      {
+        "id": "p9_4",
+        "kind": "text",
+        "value": "Everything is set—all that's missing is your smile across the table.",
+        "label": "Text"
+      },
+      {
+        "id": "p9_5",
+        "kind": "text",
+        "value": "Date Summary",
+        "label": "Text"
+      },
+      {
+        "id": "p9_6",
+        "kind": "text",
+        "value": "Date",
+        "label": "Text"
+      },
+      {
+        "id": "p9_7",
+        "kind": "text",
+        "value": "Time",
+        "label": "Text"
+      },
+      {
+        "id": "p9_8",
+        "kind": "text",
+        "value": "Location",
+        "label": "Text"
+      },
+      {
+        "id": "p9_9",
+        "kind": "text",
+        "value": "Dress Code",
+        "label": "Text"
+      },
+      {
+        "id": "p9_10",
+        "kind": "text",
+        "value": "Date confirmed! Kiss received & saved forever.",
+        "label": "Text"
+      },
+      {
+        "id": "p9_11",
+        "kind": "text",
+        "value": "Confirm Date & Send a Kiss",
+        "label": "Text"
+      },
+      {
+        "id": "p9_12",
+        "kind": "image",
+        "value": "",
+        "label": "Optional page photo"
+      }
+    ]
+  }
+}

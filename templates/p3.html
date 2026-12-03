@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{{p3_0}}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFF8F5',
+        'deep-burgundy': '#3D1E26',
+        'blush-pink': '#FCE8EC',
+        'gold-accent': '#D4AF37',
+        'rose-evening': '#E8A5B3',
+        'gold-tint': '#FFEFCC',
+        'rose-deep': '#854F5B',
+        'light-primary': '#3D1E26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE8EC',
+        'light-on-primary-container': '#3D1E26',
+        'light-secondary': '#854F5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8A5B3',
+        'light-on-secondary-container': '#3D1E26',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D4AF37',
+        'light-on-tertiary-container': '#241A00',
+        'light-surface': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE8EC',
+        'light-surface-container': '#F9DCE2',
+        'light-surface-container-high': '#F0DEE0',
+        'light-on-surface': '#3D1E26',
+        'light-on-surface-variant': '#613D45',
+        'light-outline': '#827476',
+        'light-outline-variant': '#D4C2C5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '500ms',
+        'heart-float': '3200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'heart-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'heart-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      20% { opacity: 0.4; }
+      80% { opacity: 0.3; }
+      100% { transform: translateY(-200px) scale(1.1); opacity: 0; }
+    }
+    .heart-float-1 { animation: floatUp 6.5s ease-in-out infinite; }
+    .heart-float-2 { animation: floatUp 8s ease-in-out 2s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .heart-float-1, .heart-float-2 { animation: none; opacity: 0.2; }
+    }
+    .edit-active [data-editable] {
+      outline: 1.5px dashed #D4AF37;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="relative min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen" id="app-shell">
+<!-- Floating Hearts -->
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+<span class="material-symbols-outlined text-rose-evening heart-float-1 absolute bottom-20 left-10 text-title-md" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-gold-accent heart-float-2 absolute bottom-28 right-8 text-body-lg" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Top Progress & Edit Mode Header -->
+<header class="relative z-10 flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<a aria-label="Previous page" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="/{{share}}/p2">
+<span aria-hidden="true" class="material-symbols-outlined text-body-lg">arrow_back</span>
+</a>
+<span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">{{p3_1}}</span>
+</div>
+<label class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant cursor-pointer" data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" style="display:none">
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Edit Mode</span>
+<button aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-light-outline-variant p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent" id="edit-mode-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change translate-x-0" id="edit-mode-thumb"></span>
+</button>
+</label>
+</div>
+<div aria-valuemax="9" aria-valuemin="1" aria-valuenow="3" class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar">
+<div class="h-full rounded-full bg-gold-accent" style="width: 33.33%;"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex flex-col gap-gutter-lg py-gutter-md my-auto">
+<div class="text-center flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm uppercase tracking-widest text-rose-deep" data-design-text-token="label-sm">{{p3_2}}</span>
+<h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">{{p3_3}}</h1>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          {{p3_4}}
+        </p>
+</div>
+<!-- 3 Tappable Mystery Envelopes -->
+<div class="flex flex-col gap-gutter-md">
+<!-- Envelope 1 -->
+<button class="envelope-card w-full text-left rounded-xl bg-light-surface-container-low border border-gold-accent/50 p-gutter-md shadow-sm hover:bg-light-surface-container active:scale-[0.99] transition-transform duration-state-change ease-state-change flex items-center gap-gutter-md" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-envelope="0" type="button">
+<div class="w-12 h-12 rounded-lg bg-light-surface-container-lowest border border-gold-accent/40 flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="env-icon material-symbols-outlined text-headline-md text-gold-accent" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div class="flex flex-col gap-gutter-xs flex-1">
+<span class="env-status font-label text-label-sm uppercase text-rose-deep" data-design-text-token="label-sm">{{p3_5}}</span>
+<h2 class="env-title font-headline text-title-lg text-light-on-surface hidden" data-design-text-token="title-lg" data-editable="p3-perk-1">{{p3_6}}</h2>
+<p class="env-desc font-body text-body-sm text-light-on-surface-variant hidden" data-design-text-token="body-sm" data-editable="p3-desc-1">{{p3_7}}</p>
+<p class="env-sealed font-headline italic text-title-md text-light-on-surface" data-design-text-token="title-md">{{p3_8}}</p>
+</div>
+</button>
+<!-- Envelope 2 -->
+<button class="envelope-card w-full text-left rounded-xl bg-light-surface-container-low border border-gold-accent/50 p-gutter-md shadow-sm hover:bg-light-surface-container active:scale-[0.99] transition-transform duration-state-change ease-state-change flex items-center gap-gutter-md" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-envelope="1" type="button">
+<div class="w-12 h-12 rounded-lg bg-light-surface-container-lowest border border-gold-accent/40 flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="env-icon material-symbols-outlined text-headline-md text-gold-accent" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div class="flex flex-col gap-gutter-xs flex-1">
+<span class="env-status font-label text-label-sm uppercase text-rose-deep" data-design-text-token="label-sm">{{p3_9}}</span>
+<h2 class="env-title font-headline text-title-lg text-light-on-surface hidden" data-design-text-token="title-lg" data-editable="p3-perk-2">{{p3_10}}</h2>
+<p class="env-desc font-body text-body-sm text-light-on-surface-variant hidden" data-design-text-token="body-sm" data-editable="p3-desc-2">{{p3_11}}</p>
+<p class="env-sealed font-headline italic text-title-md text-light-on-surface" data-design-text-token="title-md">{{p3_12}}</p>
+</div>
+</button>
+<!-- Envelope 3 -->
+<button class="envelope-card w-full text-left rounded-xl bg-light-surface-container-low border border-gold-accent/50 p-gutter-md shadow-sm hover:bg-light-surface-container active:scale-[0.99] transition-transform duration-state-change ease-state-change flex items-center gap-gutter-md" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-envelope="2" type="button">
+<div class="w-12 h-12 rounded-lg bg-light-surface-container-lowest border border-gold-accent/40 flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="env-icon material-symbols-outlined text-headline-md text-gold-accent" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div class="flex flex-col gap-gutter-xs flex-1">
+<span class="env-status font-label text-label-sm uppercase text-rose-deep" data-design-text-token="label-sm">{{p3_13}}</span>
+<h2 class="env-title font-headline text-title-lg text-light-on-surface hidden" data-design-text-token="title-lg" data-editable="p3-perk-3">{{p3_14}}</h2>
+<p class="env-desc font-body text-body-sm text-light-on-surface-variant hidden" data-design-text-token="body-sm" data-editable="p3-desc-3">{{p3_15}}</p>
+<p class="env-sealed font-headline italic text-title-md text-light-on-surface" data-design-text-token="title-md">{{p3_16}}</p>
+</div>
+</button>
+</div>
+<p class="text-center font-body text-body-sm text-rose-deep min-h-5" data-design-text-token="body-sm" id="perk-banner"></p>
+<img alt="A photo from the sender" src="{{p3_19}}" style="display:block;max-width:90%;max-height:320px;object-fit:contain;margin:1rem auto;border-radius:12px"/></main>
+<!-- Bottom Action -->
+<footer class="relative z-10 pt-gutter-sm">
+<a class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-full bg-light-primary text-light-on-primary shadow-md hover:bg-rose-deep active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent transition-transform duration-state-change ease-state-change" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="/{{share}}/a4" id="next-btn">
+<span class="font-label text-label-lg" data-design-text-token="label-lg">{{p3_17}}</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md text-gold-accent">lock_open</span>
+</a>
+</footer>
+</div>
+<!-- Flip to Unlock Overlay -->
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 z-50 hidden bg-light-surface/90 flex items-center justify-center p-page-margin" id="flip-unlock-overlay" style="perspective: 1000px;">
+<div class="w-56 h-36 rounded-xl bg-light-primary text-light-on-primary border-2 border-gold-accent flex flex-col items-center justify-center gap-gutter-xs shadow-xl transition-transform duration-500 ease-out" id="flip-unlock-card">
+<span class="material-symbols-outlined text-headline-lg-mobile text-gold-accent" style="font-variation-settings: 'FILL' 1;">lock_open</span>
+<span class="font-headline text-title-md">{{p3_18}}</span>
+</div>
+</div>
+<script>
+    (function () {
+      const nextBtn = document.getElementById('next-btn');
+      const overlay = document.getElementById('flip-unlock-overlay');
+      const card = document.getElementById('flip-unlock-card');
+      nextBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const href = nextBtn.getAttribute('href');
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(function () {
+          card.style.transform = 'rotateY(180deg) scale(1.06)';
+        });
+        setTimeout(function () { window.location.href = href; }, 520);
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      const shell = document.getElementById('app-shell');
+      const toggleBtn = document.getElementById('edit-mode-toggle');
+      const toggleThumb = document.getElementById('edit-mode-thumb');
+      const editables = document.querySelectorAll('[data-editable]');
+      const cards = document.querySelectorAll('.envelope-card');
+      const banner = document.getElementById('perk-banner');
+
+      let isEdit = false;
+
+      function openEnvelope(card) {
+        card.classList.remove('bg-light-surface-container-low');
+        card.classList.add('bg-light-surface-container-lowest', 'border-gold-accent');
+        card.querySelector('.env-icon').textContent = 'drafts';
+        card.querySelector('.env-status').textContent = 'Unlocked Perk';
+        card.querySelector('.env-sealed').classList.add('hidden');
+        card.querySelector('.env-title').classList.remove('hidden');
+        card.querySelector('.env-desc').classList.remove('hidden');
+        banner.textContent = 'Perk claimed! You can open the others too.';
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (isEdit) return;
+          openEnvelope(card);
+        });
+      });
+
+      editables.forEach(function (el) {
+        try {
+          const saved = localStorage.getItem('ll_' + el.dataset.editable);
+          if (saved) el.textContent = saved;
+        } catch (e) {}
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        isEdit = !isEdit;
+        toggleBtn.setAttribute('aria-checked', isEdit ? 'true' : 'false');
+        shell.classList.toggle('edit-active', isEdit);
+        toggleBtn.classList.toggle('bg-light-outline-variant', !isEdit);
+        toggleBtn.classList.toggle('bg-light-primary', isEdit);
+        toggleThumb.classList.toggle('translate-x-0', !isEdit);
+        toggleThumb.classList.toggle('translate-x-4', isEdit);
+        if (isEdit) {
+          cards.forEach(openEnvelope);
+        }
+        editables.forEach(function (el) {
+          el.setAttribute('contenteditable', isEdit ? 'true' : 'false');
+        });
+      });
+
+      editables.forEach(function (el) {
+        el.addEventListener('input', function () {
+          try {
+            localStorage.setItem('ll_' + el.dataset.editable, el.textContent.trim());
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 9 — Flirty Finale &amp; Confirmation | LoveLetter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFF8F5',
+        'deep-burgundy': '#3D1E26',
+        'blush-pink': '#FCE8EC',
+        'gold-accent': '#D4AF37',
+        'rose-evening': '#E8A5B3',
+        'gold-tint': '#FFEFCC',
+        'rose-deep': '#854F5B',
+        'light-primary': '#3D1E26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE8EC',
+        'light-on-primary-container': '#3D1E26',
+        'light-secondary': '#854F5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8A5B3',
+        'light-on-secondary-container': '#3D1E26',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D4AF37',
+        'light-on-tertiary-container': '#241A00',
+        'light-surface': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE8EC',
+        'light-surface-container': '#F9DCE2',
+        'light-surface-container-high': '#F0DEE0',
+        'light-on-surface': '#3D1E26',
+        'light-on-surface-variant': '#613D45',
+        'light-outline': '#827476',
+        'light-outline-variant': '#D4C2C5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '500ms',
+        'heart-float': '3200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'heart-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'heart-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(320px) rotate(240deg); opacity: 0; }
+    }
+    @keyframes heartExplode {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.4); opacity: 0; }
+    }
+    .confetti-piece { animation: confettiFall 4s linear infinite; }
+    .explode-heart { animation: heartExplode 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .confetti-piece { animation: none; opacity: 0.3; }
+    }
+    .edit-active [data-editable] {
+      outline: 1.5px dashed #D4AF37;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-shell" class="relative min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Celebratory Confetti & Explosion Layer -->
+    <div id="explosion-layer" class="pointer-events-none fixed inset-0 overflow-hidden z-30" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+      <span class="confetti-piece absolute top-8 left-8 w-2 h-2 rounded-full bg-gold-accent"></span>
+      <span class="confetti-piece absolute top-14 left-1/3 w-2.5 h-1.5 rounded-sm bg-rose-evening" style="animation-delay: 0.8s;"></span>
+      <span class="confetti-piece absolute top-10 right-12 w-2 h-2 rounded-full bg-rose-deep" style="animation-delay: 1.4s;"></span>
+      <span class="confetti-piece absolute top-20 right-1/4 w-2 h-2 rounded-sm bg-gold-accent" style="animation-delay: 2.1s;"></span>
+    </div>
+
+    <!-- Top Progress & Edit Mode Header -->
+    <header class="relative z-10 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../page-8-flirty-flip-cards/FlirtyFlipCards.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Previous page" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Page 9 of 9</span>
+        </div>
+
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Edit Mode</span>
+          <button id="edit-mode-toggle" type="button" role="switch" aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-light-outline-variant p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent">
+            <span id="edit-mode-thumb" class="pointer-events-none inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change translate-x-0"></span>
+          </button>
+        </label>
+      </div>
+
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="9" aria-valuemin="1" aria-valuemax="9">
+        <div class="h-full rounded-full bg-gold-accent" style="width: 100%;"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col items-center gap-gutter-lg py-gutter-md my-auto">
+      <div class="w-16 h-16 rounded-full bg-light-surface-container-low border-2 border-gold-accent flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-display-lg-mobile text-rose-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+      </div>
+
+      <div class="text-center flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-widest text-rose-deep" data-design-text-token="label-sm">It&#39;s a Date</span>
+        <h1 data-editable="p9-closing" class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Can&#39;t Wait to See You Look Incredible
+        </h1>
+        <p data-editable="p9-sub" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Everything is set—all that&#39;s missing is your smile across the table.
+        </p>
+      </div>
+
+      <!-- Quick Date Summary Card -->
+      <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="w-full rounded-xl bg-light-surface-container-low border border-gold-accent/50 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-gold-accent/30 pb-gutter-xs">
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Date Summary</span>
+          <span class="material-symbols-outlined text-gold-accent text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">celebration</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Date</span>
+            <span id="sum-date" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Saturday, Dec 14</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Time</span>
+            <span id="sum-time" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">7:30 PM</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Location</span>
+            <span id="sum-location" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Bistro Lumière</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Dress Code</span>
+            <span id="sum-dress" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cozy Chic</span>
+          </div>
+        </div>
+      </article>
+
+      <p id="confirm-msg" class="hidden text-center font-headline italic text-title-lg text-rose-deep" data-design-text-token="title-lg">
+        Date confirmed! Kiss received &amp; saved forever.
+      </p>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="relative z-10 flex flex-col gap-gutter-sm pt-gutter-sm">
+      <button id="confirm-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-full bg-light-primary text-light-on-primary shadow-md hover:bg-rose-deep active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md text-gold-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        <span id="confirm-label" class="font-label text-label-lg" data-design-text-token="label-lg">Confirm Date &amp; Send a Kiss</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const shell = document.getElementById('app-shell');
+      const toggleBtn = document.getElementById('edit-mode-toggle');
+      const toggleThumb = document.getElementById('edit-mode-thumb');
+      const editables = document.querySelectorAll('[data-editable]');
+      const confirmBtn = document.getElementById('confirm-btn');
+      const confirmLabel = document.getElementById('confirm-label');
+      const confirmMsg = document.getElementById('confirm-msg');
+      const explosionLayer = document.getElementById('explosion-layer');
+
+      let isEdit = false;
+
+      // Sync summary from Page 2 edits if available
+      try {
+        const d = localStorage.getItem('ll_date-date');
+        const t = localStorage.getItem('ll_date-time');
+        const l = localStorage.getItem('ll_date-location');
+        const dr = localStorage.getItem('ll_date-dress');
+        if (d) document.getElementById('sum-date').textContent = d;
+        if (t) document.getElementById('sum-time').textContent = t;
+        if (l) document.getElementById('sum-location').textContent = l;
+        if (dr) document.getElementById('sum-dress').textContent = dr;
+      } catch (e) {}
+
+      editables.forEach(function (el) {
+        try {
+          const saved = localStorage.getItem('ll_' + el.dataset.editable);
+          if (saved) el.textContent = saved;
+        } catch (e) {}
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        isEdit = !isEdit;
+        toggleBtn.setAttribute('aria-checked', isEdit ? 'true' : 'false');
+        shell.classList.toggle('edit-active', isEdit);
+        toggleBtn.classList.toggle('bg-light-outline-variant', !isEdit);
+        toggleBtn.classList.toggle('bg-light-primary', isEdit);
+        toggleThumb.classList.toggle('translate-x-0', !isEdit);
+        toggleThumb.classList.toggle('translate-x-4', isEdit);
+        editables.forEach(function (el) {
+          el.setAttribute('contenteditable', isEdit ? 'true' : 'false');
+        });
+      });
+
+      editables.forEach(function (el) {
+        el.addEventListener('input', function () {
+          try {
+            localStorage.setItem('ll_' + el.dataset.editable, el.textContent.trim());
+          } catch (e) {}
+        });
+      });
+
+      confirmBtn.addEventListener('click', function () {
+        confirmLabel.textContent = 'Date Confirmed!';
+        confirmMsg.classList.remove('hidden');
+        const rect = confirmBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < 24; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'material-symbols-outlined explode-heart fixed text-headline-md ' + (i % 3 === 0 ? 'text-gold-accent' : 'text-rose-deep');
+          heart.style.fontVariationSettings = "'FILL' 1";
+          heart.textContent = 'favorite';
+          heart.style.left = cx + 'px';
+          heart.style.top = cy + 'px';
+          const angle = (Math.PI * 2 * i) / 24;
+          const dist = 80 + Math.random() * 140;
+          heart.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          heart.style.setProperty('--ty', (Math.sin(angle) * dist - 80) + 'px');
+          explosionLayer.appendChild(heart);
+          setTimeout(function () { heart.remove(); }, 1250);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

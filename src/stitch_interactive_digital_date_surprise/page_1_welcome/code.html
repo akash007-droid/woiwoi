@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1 — Welcome | LoveLetter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFF8F5',
+        'deep-burgundy': '#3D1E26',
+        'blush-pink': '#FCE8EC',
+        'gold-accent': '#D4AF37',
+        'rose-evening': '#E8A5B3',
+        'gold-tint': '#FFEFCC',
+        'rose-deep': '#854F5B',
+        'light-primary': '#3D1E26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE8EC',
+        'light-on-primary-container': '#3D1E26',
+        'light-secondary': '#854F5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8A5B3',
+        'light-on-secondary-container': '#3D1E26',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D4AF37',
+        'light-on-tertiary-container': '#241A00',
+        'light-surface': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCE8EC',
+        'light-surface-container': '#F9DCE2',
+        'light-surface-container-high': '#F0DEE0',
+        'light-on-surface': '#3D1E26',
+        'light-on-surface-variant': '#613D45',
+        'light-outline': '#827476',
+        'light-outline-variant': '#D4C2C5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '500ms',
+        'heart-float': '3200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'heart-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'heart-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.35; }
+      100% { transform: translateY(-220px) scale(1.1); opacity: 0; }
+    }
+    .heart-float-1 { animation: floatUp 6s ease-in-out infinite; }
+    .heart-float-2 { animation: floatUp 7.5s ease-in-out 1.8s infinite; }
+    .heart-float-3 { animation: floatUp 5.5s ease-in-out 3.2s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .heart-float-1, .heart-float-2, .heart-float-3 { animation: none; opacity: 0.25; }
+    }
+    .edit-active [data-editable] {
+      outline: 1.5px dashed #D4AF37;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-shell" class="relative min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Floating Hearts Background -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+      <span class="material-symbols-outlined text-rose-evening heart-float-1 absolute bottom-20 left-6 text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+      <span class="material-symbols-outlined text-gold-accent heart-float-2 absolute bottom-32 right-8 text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+      <span class="material-symbols-outlined text-rose-evening heart-float-3 absolute bottom-12 left-1/2 text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+    </div>
+
+    <!-- Top Progress & Edit Mode Header -->
+    <header class="relative z-10 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low border border-gold-accent/40 text-light-primary">
+            <span class="material-symbols-outlined text-body-lg text-rose-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </span>
+          <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Page 1 of 9</span>
+        </div>
+
+        <!-- COMPONENT: toggle-label -->
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Edit Mode</span>
+          <button id="edit-mode-toggle" type="button" role="switch" aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-light-outline-variant p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent">
+            <span id="edit-mode-thumb" class="pointer-events-none inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change translate-x-0"></span>
+          </button>
+        </label>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="9">
+        <div class="h-full w-1/12 rounded-full bg-gold-accent" style="width: 11.11%;"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col items-center gap-gutter-lg my-auto py-gutter-lg">
+      <!-- Polaroid Photo Frame -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative w-full max-w-xs rounded-xl bg-light-surface-container-lowest border border-gold-accent/40 p-gutter-md pb-gutter-lg shadow-lg -rotate-1 flex flex-col gap-gutter-md">
+        <div class="relative w-full aspect-square rounded-sm overflow-hidden bg-light-surface-container-low">
+          <img id="welcome-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrD5XQO4ibMGz5wS2gIqoZLZ5TyWF3Xg8bnxHit6RT9clJQs4n3klVJwE7F15u6liGI4k4Bxu7YbIJXIrvqaHao94RtGPaB92HrL6FpZAY199DkDZhqKF_z5sqHHiA1VC2_KRGdiv5-0fzrpvJQGBtpiW6oDTB_LUavPmgSsQRz0U0hBqOSfbZhKmKSP12ivxZUo82APGVDjQgOCCf7HLA4byMczuGm8NYJ3zoMfOLFsM2IBCoaSL2WTow" alt="Portrait of my favorite person" class="w-full h-full object-cover">
+          <label id="photo-upload-btn" for="photo-input" class="hidden absolute inset-0 bg-light-primary/50 text-light-on-primary flex flex-col items-center justify-center gap-gutter-xs cursor-pointer">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_a_photo</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Upload Her Photo</span>
+          </label>
+          <input id="photo-input" type="file" accept="image/*" class="hidden">
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm px-1">
+          <p data-editable="p1-caption" class="font-headline italic text-title-md text-light-on-surface" data-design-text-token="title-md">My favorite smile</p>
+          <span class="material-symbols-outlined text-gold-accent text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </div>
+      </article>
+
+      <!-- Warm Headline & Intro Note -->
+      <section class="w-full flex flex-col items-center text-center gap-gutter-sm px-gutter-sm">
+        <h1 data-editable="p1-headline" class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          For My Favorite Person
+        </h1>
+        <p data-editable="p1-intro" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          I put together a little surprise just for you—nine tiny chapters of us, a few secrets, and a date waiting at the end.
+        </p>
+      </section>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="relative z-10 flex flex-col gap-gutter-sm pt-gutter-sm">
+      <!-- COMPONENT: button-with-icon -->
+      <a id="start-btn" href="../anim-2-open-door/AnimOpenDoor.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-full bg-light-primary text-light-on-primary shadow-md hover:bg-rose-deep active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent transition-transform duration-state-change ease-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Tap to Open Door</span>
+        <span class="material-symbols-outlined text-title-md text-gold-accent" aria-hidden="true">door_open</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <!-- Tap to Open Door Transition Overlay -->
+  <div id="door-overlay" class="pointer-events-none fixed inset-0 z-50 hidden" style="perspective: 1200px;" aria-hidden="true">
+    <div id="door-left" class="absolute inset-y-0 left-0 w-1/2 bg-light-primary border-r border-gold-accent flex items-center justify-end pr-3 transition-transform duration-700 ease-out" style="transform-origin: left center;">
+      <span class="w-3 h-3 rounded-full bg-gold-accent"></span>
+    </div>
+    <div id="door-right" class="absolute inset-y-0 right-0 w-1/2 bg-light-primary border-l border-gold-accent flex items-center justify-start pl-3 transition-transform duration-700 ease-out" style="transform-origin: right center;">
+      <span class="w-3 h-3 rounded-full bg-gold-accent"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const startBtn = document.getElementById('start-btn');
+      const doorOverlay = document.getElementById('door-overlay');
+      const doorLeft = document.getElementById('door-left');
+      const doorRight = document.getElementById('door-right');
+      startBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const href = startBtn.getAttribute('href');
+        doorOverlay.classList.remove('hidden');
+        requestAnimationFrame(function () {
+          doorLeft.style.transform = 'rotateY(-105deg)';
+          doorRight.style.transform = 'rotateY(105deg)';
+        });
+        setTimeout(function () { window.location.href = href; }, 680);
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const shell = document.getElementById('app-shell');
+      const toggleBtn = document.getElementById('edit-mode-toggle');
+      const toggleThumb = document.getElementById('edit-mode-thumb');
+      const uploadBtn = document.getElementById('photo-upload-btn');
+      const photoInput = document.getElementById('photo-input');
+      const welcomePhoto = document.getElementById('welcome-photo');
+      const editables = document.querySelectorAll('[data-editable]');
+
+      let isEdit = false;
+
+      function applySavedText() {
+        editables.forEach(function (el) {
+          try {
+            const saved = localStorage.getItem('ll_' + el.dataset.editable);
+            if (saved) el.textContent = saved;
+          } catch (e) {}
+        });
+      }
+
+      function setEditMode(active) {
+        isEdit = active;
+        toggleBtn.setAttribute('aria-checked', active ? 'true' : 'false');
+        if (active) {
+          shell.classList.add('edit-active');
+          toggleBtn.classList.remove('bg-light-outline-variant');
+          toggleBtn.classList.add('bg-light-primary');
+          toggleThumb.classList.remove('translate-x-0');
+          toggleThumb.classList.add('translate-x-4');
+          uploadBtn.classList.remove('hidden');
+        } else {
+          shell.classList.remove('edit-active');
+          toggleBtn.classList.add('bg-light-outline-variant');
+          toggleBtn.classList.remove('bg-light-primary');
+          toggleThumb.classList.add('translate-x-0');
+          toggleThumb.classList.remove('translate-x-4');
+          uploadBtn.classList.add('hidden');
+        }
+        editables.forEach(function (el) {
+          el.setAttribute('contenteditable', active ? 'true' : 'false');
+        });
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        setEditMode(!isEdit);
+      });
+
+      editables.forEach(function (el) {
+        el.addEventListener('input', function () {
+          try {
+            localStorage.setItem('ll_' + el.dataset.editable, el.textContent.trim());
+          } catch (e) {}
+        });
+      });
+
+      photoInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          welcomePhoto.src = URL.createObjectURL(file);
+        }
+      });
+
+      applySavedText();
+    })();
+  </script>
+
+
+</body></html>
