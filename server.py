@@ -100,6 +100,6 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=='__main__':
     with sqlite3.connect(DB) as db:
         db.execute('create table if not exists surprises (id text primary key, secret text not null, data text not null)')
-    host,port=os.getenv('HOST','127.0.0.1'),int(os.getenv('PORT','8000'))
+    host,port=os.getenv('HOST','0.0.0.0'),int(os.getenv('PORT','8000'))
     print(f'Open http://{host}:{port}',flush=True)
     ThreadingHTTPServer((host,port),Handler).serve_forever()
