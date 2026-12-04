@@ -55,15 +55,80 @@ button:disabled{opacity:.55;cursor:not-allowed}a{color:var(--rose);font-weight:6
     </section>
   </div>
   <section id="links" class="panel share" hidden><div class="eyebrow">Ready to share</div><h2>Your two private links</h2><div class="share-grid"><div><label for="recipient">Recipient link — send this to your friend</label><input id="recipient" readonly><button class="mini" data-copy="recipient">Copy recipient link</button></div><div><label for="edit">Private sender edit link — keep this for yourself</label><input id="edit" readonly><button class="mini" data-copy="edit">Copy private edit link</button></div></div><small>Anyone with the recipient link can view the surprise. Anyone with your private edit link can change it, so don't share that one. Save the private edit link somewhere safe.</small></section>
+  <section id="response-panel" class="panel share" hidden>
+  <h2>💗 Friend's Responses</h2>
+
+  <button id="load-responses" class="primary">
+    Refresh Responses
+  </button>
+
+  <div id="response-list"
+    style="display:grid;gap:12px;margin-top:18px">
+    No responses loaded yet.
+  </div>
+</section>
 </main>
 <script>
 const $=id=>document.getElementById(id), select=$('screen-select'), list=$('screen-list'), fields=$('fields'), save=$('save'), status=$('status');
-let schema,values={},pending=0;
+let schema,values={},pending=0,appConfig={response_dashboard:true,response_tracking:true};
 let [id,secret]=location.hash.slice(1).split('.');
 const endpoint=()=>'/api/surprise'+(id?'/'+id:'');
 const headers=()=>({'Content-Type':'application/json',...(secret?{Authorization:'Bearer '+secret}:{})});
 async function request(url,opts){const r=await fetch(url,opts);let data={};try{data=await r.json()}catch{}if(!r.ok)throw Error(data.error||'Request failed');return data}
-function updateLinks(){if(!id)return;$('links').hidden=false;$('recipient').value=location.origin+'/'+id+'/a1';$('edit').value=location.origin+'/#'+id+'.'+secret;$('preview').hidden=false;$('preview').onclick=()=>window.open('/'+id+'/'+select.value,'_blank','noopener')}
+async function loadResponses() {
+
+  const box = $('response-list');
+
+  box.textContent = 'Loading responses...';
+
+  try {
+
+    const data = await request(
+      '/api/surprise/' + id + '/responses',
+      {headers: headers()}
+    );
+
+    box.replaceChildren();
+
+    if (!data.responses.length) {
+      box.textContent = 'No responses received yet ❤️';
+      return;
+    }
+
+    data.responses.forEach(function (r) {
+
+      const card = document.createElement('div');
+
+      card.style.padding = '15px';
+      card.style.border = '1px solid #eedde1';
+      card.style.borderRadius = '12px';
+
+      const question = document.createElement('strong');
+      question.textContent = r.question;
+
+      const answer = document.createElement('p');
+      answer.textContent = r.answer;
+
+      const date = document.createElement('small');
+      date.textContent =
+        r.event_type + ' · ' + r.created_at;
+
+      card.append(question, answer, date);
+
+      box.append(card);
+
+    });
+
+  } catch (error) {
+
+    box.textContent =
+      'Could not load responses: ' + error.message;
+
+  }
+}
+
+$('load-responses').onclick = loadResponses;
+function updateLinks(){if(!id)return;$('links').hidden=false;$('recipient').value=location.origin+'/'+id+'/a1';$('edit').value=location.origin+'/#'+id+'.'+secret;$('preview').hidden=false;$('preview').onclick=()=>window.open('/'+id+'/'+select.value,'_blank','noopener');$('response-panel').hidden=!appConfig.response_dashboard;if(appConfig.response_dashboard)loadResponses()}
 function choose(key){select.value=key;draw()}
 function buildNavigation(){
  select.replaceChildren();list.replaceChildren();
@@ -99,5 +164,5 @@ function draw(){
 select.onchange=draw;
 save.onclick=async()=>{save.disabled=true;status.textContent='Saving your surprise…';try{const data=await request(endpoint(),{method:id?'PUT':'POST',headers:headers(),body:JSON.stringify(values)});if(!id){id=data.id;secret=data.secret;history.replaceState(null,'','/#'+id+'.'+secret)}updateLinks();status.textContent='Saved successfully. Your recipient link is ready to share.';}catch(e){status.textContent='Could not save: '+e.message;}finally{save.disabled=!!pending}};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const input=$(b.dataset.copy);try{await navigator.clipboard.writeText(input.value);status.textContent=b.dataset.copy==='recipient'?'Recipient link copied.':'Private edit link copied.'}catch{input.select();status.textContent='Select and copy the link from the field.'}});
-(async()=>{try{schema=await request('/api/schema');if(id){values=await request(endpoint(),{headers:headers()})}buildNavigation();select.value='p1';draw();save.disabled=false}catch(e){$('fields').innerHTML='<div class="empty">The editor could not load: '+e.message+'</div>';status.textContent='Check that the server is running and open this page from your app URL.'}})();
+(async()=>{try{appConfig=await request('/api/config');schema=await request('/api/schema');if(id){values=await request(endpoint(),{headers:headers()})}buildNavigation();select.value='p1';draw();save.disabled=false}catch(e){$('fields').innerHTML='<div class="empty">The editor could not load: '+e.message+'</div>';status.textContent='Check that the server is running and open this page from your app URL.'}})();
 </script></body></html>

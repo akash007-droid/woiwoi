@@ -1,105 +1,431 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import base64, hashlib, hmac, html, json, os, re, secrets, sqlite3
+from urllib.parse import unquote
+import base64
+import hashlib
+import hmac
+import html
+import json
+import mimetypes
+import os
+import re
+import secrets
+import sqlite3
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    # .env support is provided by python-dotenv (see requirements.txt).
+    pass
 
 ROOT = Path(__file__).resolve().parent
-SCHEMA = json.loads((ROOT / 'schema.json').read_text(encoding='utf-8'))
-FIELDS = {f['id']:f for p in SCHEMA.values() for f in p['fields']}
-DB = os.environ.get('SURPRISE_DB', str(ROOT/'surprises.sqlite3'))
+SCHEMA = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
+FIELDS = {f["id"]: f for page in SCHEMA.values() for f in page["fields"]}
+
+DB = os.getenv("SURPRISE_DB", str(ROOT / "surprises.sqlite3"))
+HOST = os.getenv("HOST", "0.0.0.0")
+PORT = int(os.getenv("PORT", "8000"))
+ENABLE_RESPONSE_TRACKING = os.getenv("ENABLE_RESPONSE_TRACKING", "true").lower() == "true"
+ENABLE_RESPONSE_DASHBOARD = os.getenv("ENABLE_RESPONSE_DASHBOARD", "true").lower() == "true"
+ENABLE_BACKGROUND_MUSIC = os.getenv("ENABLE_BACKGROUND_MUSIC", "true").lower() == "true"
+ENABLE_SOUND_EFFECTS = os.getenv("ENABLE_SOUND_EFFECTS", "true").lower() == "true"
+MUSIC_URL = os.getenv("MUSIC_URL", "").strip()
 LIMIT = 24_000_000
+RESPONSE_TYPES = {
+    "gift_opened", "envelope_choice", "quiz_choice",
+    "flip_card", "date_confirmation"
+}
+
 
 def digest(secret):
-    return hashlib.sha256(secret.encode()).hexdigest()
+    return hashlib.sha256(secret.encode("utf-8")).hexdigest()
+
+
+def init_db():
+    Path(DB).parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(DB) as db:
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS surprises (
+                id TEXT PRIMARY KEY,
+                secret TEXT NOT NULL,
+                data TEXT NOT NULL
+            )
+        """)
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS responses (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                surprise_id TEXT NOT NULL,
+                event_type TEXT NOT NULL,
+                question TEXT NOT NULL,
+                answer TEXT NOT NULL,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        db.execute("""
+            CREATE INDEX IF NOT EXISTS idx_responses_surprise
+            ON responses(surprise_id, id)
+        """)
+
 
 def validate(values):
-    if not isinstance(values,dict): raise ValueError('Expected an object')
-    for key,value in values.items():
-        if key not in FIELDS or not isinstance(value,str): raise ValueError('Invalid field')
+    if not isinstance(values, dict):
+        raise ValueError("Expected a JSON object")
+    for key, value in values.items():
+        if key not in FIELDS or not isinstance(value, str):
+            raise ValueError("Invalid field")
         field = FIELDS[key]
-        if field['kind']=='image' and value != field['value']:
-            if not value: continue
-            m = re.fullmatch(r'data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)',value)
-            if not m or len(value)>4_200_000: raise ValueError('Use JPEG, PNG or WebP under 3 MB')
-            b = base64.b64decode(m[2], validate=True)
-            if not (m[1]=='jpeg' and b.startswith(b'\xff\xd8\xff') or m[1]=='png' and b.startswith(b'\x89PNG\r\n\x1a\n') or m[1]=='webp' and b.startswith(b'RIFF') and b[8:12]==b'WEBP'):
-                raise ValueError('Invalid image format')
-        elif field['kind']=='choice' and value not in ('1','2','3'): raise ValueError('Choose 1, 2 or 3')
-        elif field['kind']!='image' and len(value)>3000: raise ValueError('Text must be at most 3,000 characters')
+        if field["kind"] == "image" and value != field["value"]:
+            if not value:
+                continue
+            match = re.fullmatch(
+                r"data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)", value
+            )
+            if not match or len(value) > 4_200_000:
+                raise ValueError("Use JPEG, PNG or WebP under 3 MB")
+            raw = base64.b64decode(match[2], validate=True)
+            valid = (
+                match[1] == "jpeg" and raw.startswith(b"\xff\xd8\xff")
+                or match[1] == "png" and raw.startswith(b"\x89PNG\r\n\x1a\n")
+                or match[1] == "webp" and raw.startswith(b"RIFF") and raw[8:12] == b"WEBP"
+            )
+            if not valid:
+                raise ValueError("Invalid image format")
+        elif field["kind"] == "choice" and value not in ("1", "2", "3"):
+            raise ValueError("Choose 1, 2 or 3")
+        elif field["kind"] != "image" and len(value) > 3000:
+            raise ValueError("Text must be at most 3,000 characters")
     return values
 
+
 class Handler(BaseHTTPRequestHandler):
-    def send(self, code, body, mime='application/json'):
-        data = (json.dumps(body) if mime=='application/json' else body).encode()
+    def send_json(self, code, body):
+        self.send_bytes(code, json.dumps(body).encode("utf-8"), "application/json; charset=utf-8")
+
+    def send_bytes(self, code, data, content_type):
         self.send_response(code)
-        self.send_header('Content-Type',mime+'; charset=utf-8')
-        self.send_header('Content-Length',str(len(data)))
-        self.send_header('Referrer-Policy','no-referrer')
-        self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('Cache-Control','no-store')
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(data)
 
-    def row(self, share):
-        with sqlite3.connect(DB) as db:
-            return db.execute('select secret, data from surprises where id=?',(share,)).fetchone()
+    def read_json(self, max_bytes=LIMIT):
+        if self.headers.get_content_type() != "application/json":
+            raise ValueError("Expected application/json")
+        size = int(self.headers.get("Content-Length", "0"))
+        if not 0 < size <= max_bytes:
+            raise ValueError("Invalid request size")
+        return json.loads(self.rfile.read(size))
 
-    def authorized(self,row):
-        auth = self.headers.get('Authorization','')
-        return row and auth.startswith('Bearer ') and hmac.compare_digest(row[0],digest(auth[7:]))
+    def row(self, share_id):
+        with sqlite3.connect(DB) as db:
+            return db.execute(
+                "SELECT secret, data FROM surprises WHERE id=?", (share_id,)
+            ).fetchone()
+
+    def authorized(self, row):
+        auth = self.headers.get("Authorization", "")
+        return bool(
+            row and auth.startswith("Bearer ")
+            and hmac.compare_digest(row[0], digest(auth[7:]))
+        )
 
     def do_GET(self):
-        if self.path=='/': return self.send(200,(ROOT/'editor.html').read_text(),'text/html')
-        if self.path=='/api/schema': return self.send(200,SCHEMA)
-        m = re.fullmatch(r'/api/surprise/([0-9a-f]{32})',self.path)
-        if m:
-            row=self.row(m[1])
-            return self.send(200,json.loads(row[1])) if self.authorized(row) else self.send(403,{'error':'Invalid edit link'})
-        m = re.fullmatch(r'/([0-9a-f]{32})/([ap][1-9])',self.path)
-        if not m or not (row:=self.row(m[1])): return self.send(404,{'error':'Surprise not found'})
-        values = json.loads(row[1])
-        def render(match):
-            key=match[1]
-            if key=='share': return m[1]
-            field=FIELDS[key]
-            v=values.get(key,field['value'])
-            if field['kind']=='choice': return str(int(v)-1)
-            if field['kind']=='js': return json.dumps(v).replace('<','\\u003c')
-            return html.escape(v,quote=True)
-        template=(ROOT/'templates'/(m[2]+'.html')).read_text()
-        result=re.sub(r'\{\{(share|[ap]\d_\d+)\}\}',render,template)
-        return self.send(200,result.replace('</head>','<style>img[src=""]{display:none!important}</style></head>'),'text/html')
+        if self.path == "/":
+            return self.send_bytes(
+                200, (ROOT / "editor.html").read_bytes(), "text/html; charset=utf-8"
+            )
 
-    def save(self, share=None):
-        if self.headers.get_content_type()!='application/json': return self.send(415,{'error':'Expected JSON'})
-        if share and not self.authorized(self.row(share)): return self.send(403,{'error':'Invalid edit link'})
+        if self.path == "/api/schema":
+            return self.send_json(200, SCHEMA)
+
+        if self.path == "/api/config":
+            return self.send_json(200, {
+                "response_tracking": ENABLE_RESPONSE_TRACKING,
+                "response_dashboard": ENABLE_RESPONSE_DASHBOARD,
+                "background_music": ENABLE_BACKGROUND_MUSIC and bool(MUSIC_URL),
+                "sound_effects": ENABLE_SOUND_EFFECTS,
+                "music_url": MUSIC_URL if ENABLE_BACKGROUND_MUSIC else ""
+            })
+
+        static_match = re.fullmatch(r"/static/(.+)", self.path)
+        if static_match:
+            relative = unquote(static_match.group(1))
+            static_root = (ROOT / "static").resolve()
+            target = (static_root / relative).resolve()
+            if static_root not in target.parents or not target.is_file():
+                return self.send_json(404, {"error": "Static file not found"})
+            return self.send_bytes(
+                200, target.read_bytes(),
+                mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+            )
+
+        match = re.fullmatch(r"/api/surprise/([0-9a-f]{32})/responses", self.path)
+        if match:
+            if not ENABLE_RESPONSE_DASHBOARD:
+                return self.send_json(404, {"error": "Response dashboard is disabled"})
+            row = self.row(match[1])
+            if not self.authorized(row):
+                return self.send_json(403, {"error": "Invalid sender edit token"})
+            with sqlite3.connect(DB) as db:
+                db.row_factory = sqlite3.Row
+                rows = db.execute("""
+                    SELECT event_type, question, answer, created_at
+                    FROM responses
+                    WHERE surprise_id=?
+                    ORDER BY id DESC
+                """, (match[1],)).fetchall()
+            return self.send_json(200, {"responses": [dict(item) for item in rows]})
+
+        match = re.fullmatch(r"/api/surprise/([0-9a-f]{32})", self.path)
+        if match:
+            row = self.row(match[1])
+            if not self.authorized(row):
+                return self.send_json(403, {"error": "Invalid sender edit token"})
+            return self.send_json(200, json.loads(row[1]))
+
+        match = re.fullmatch(r"/([0-9a-f]{32})/([ap][1-9])", self.path)
+        if not match:
+            return self.send_json(404, {"error": "Not found"})
+        row = self.row(match[1])
+        if not row:
+            return self.send_json(404, {"error": "Surprise not found"})
+
+        values = json.loads(row[1])
+
+        def render(token):
+            key = token[1]
+            if key == "share":
+                return match[1]
+            field = FIELDS[key]
+            value = values.get(key, field["value"])
+            if field["kind"] == "choice":
+                return str(int(value) - 1)
+            if field["kind"] == "js":
+                return json.dumps(value).replace("<", "\\u003c")
+            return html.escape(value, quote=True)
+
+        template_path = ROOT / "templates" / (match[2] + ".html")
+        template = template_path.read_text(encoding="utf-8")
+        result = re.sub(r"\{\{(share|[ap]\d_\d+)\}\}", render, template)
+
+        config = {
+            "shareId": match[1],
+            "tracking": ENABLE_RESPONSE_TRACKING,
+            "music": MUSIC_URL if ENABLE_BACKGROUND_MUSIC else "",
+            "effects": ENABLE_SOUND_EFFECTS
+        }
+        script = RECIPIENT_SCRIPT.replace(
+            "__CONFIG__", json.dumps(config).replace("<", "\\u003c")
+        )
+        result = result.replace("</body>", script + "</body>")
+        result = result.replace(
+            "</head>",
+            '<style>img[src=""]{display:none!important}</style></head>'
+        )
+        return self.send_bytes(200, result.encode("utf-8"), "text/html; charset=utf-8")
+
+    def save(self, share_id=None):
+        if share_id and not self.authorized(self.row(share_id)):
+            return self.send_json(403, {"error": "Invalid sender edit token"})
         try:
-            n=int(self.headers.get('Content-Length','0'))
-            if not 0<n<=LIMIT: return self.send(413,{'error':'Save must be under 24 MB total'})
-            data=json.dumps(validate(json.loads(self.rfile.read(n))))
-        except (ValueError, TypeError) as e:
-            return self.send(400,{'error':str(e)})
+            values = validate(self.read_json())
+            serialized = json.dumps(values)
+        except (ValueError, TypeError, json.JSONDecodeError) as error:
+            return self.send_json(400, {"error": str(error)})
+
         with sqlite3.connect(DB) as db:
-            if share:
-                db.execute('update surprises set data=? where id=?',(data,share))
-                result={'id':share}
-            else:
-                share,secret=secrets.token_hex(16),secrets.token_urlsafe(32)
-                db.execute('insert into surprises values (?,?,?)',(share,digest(secret),data))
-                result={'id':share,'secret':secret}
-        return self.send(200 if 'secret' not in result else 201,result)
+            if share_id:
+                db.execute(
+                    "UPDATE surprises SET data=? WHERE id=?",
+                    (serialized, share_id)
+                )
+                return self.send_json(200, {"id": share_id})
+
+            share_id = secrets.token_hex(16)
+            secret = secrets.token_urlsafe(32)
+            db.execute(
+                "INSERT INTO surprises(id, secret, data) VALUES(?,?,?)",
+                (share_id, digest(secret), serialized)
+            )
+        return self.send_json(201, {"id": share_id, "secret": secret})
 
     def do_POST(self):
-        if self.path=='/api/surprise': return self.save()
-        self.send(404,{'error':'Not found'})
+        if self.path == "/api/surprise":
+            return self.save()
+
+        match = re.fullmatch(
+            r"/api/surprise/([0-9a-f]{32})/responses", self.path
+        )
+        if not match:
+            return self.send_json(404, {"error": "Not found"})
+        if not ENABLE_RESPONSE_TRACKING:
+            return self.send_json(403, {"error": "Response tracking is disabled"})
+        if not self.row(match[1]):
+            return self.send_json(404, {"error": "Surprise not found"})
+
+        try:
+            data = self.read_json(8000)
+            event_type = data.get("event_type")
+            question = data.get("question")
+            answer = data.get("answer")
+            if event_type not in RESPONSE_TYPES:
+                raise ValueError("Unsupported response event")
+            if not isinstance(question, str) or not isinstance(answer, str):
+                raise ValueError("Question and answer must be text")
+            question, answer = question.strip(), answer.strip()
+            if not question or not answer or len(question) > 300 or len(answer) > 1000:
+                raise ValueError("Question or answer is empty or too long")
+        except (ValueError, TypeError, json.JSONDecodeError) as error:
+            return self.send_json(400, {"error": str(error)})
+
+        with sqlite3.connect(DB) as db:
+            db.execute("""
+                INSERT INTO responses(surprise_id, event_type, question, answer)
+                VALUES(?,?,?,?)
+            """, (match[1], event_type, question, answer))
+        return self.send_json(201, {"success": True})
 
     def do_PUT(self):
-        m=re.fullmatch(r'/api/surprise/([0-9a-f]{32})',self.path)
-        if m: return self.save(m[1])
-        self.send(404,{'error':'Not found'})
+        match = re.fullmatch(r"/api/surprise/([0-9a-f]{32})", self.path)
+        if not match:
+            return self.send_json(404, {"error": "Not found"})
+        return self.save(match[1])
 
-if __name__=='__main__':
-    with sqlite3.connect(DB) as db:
-        db.execute('create table if not exists surprises (id text primary key, secret text not null, data text not null)')
-    host,port=os.getenv('HOST','0.0.0.0'),int(os.getenv('PORT','8000'))
-    print(f'Open http://{host}:{port}',flush=True)
-    ThreadingHTTPServer((host,port),Handler).serve_forever()
+
+RECIPIENT_SCRIPT = r"""
+<div id="woiwoi-sound-controls" style="position:fixed;right:16px;bottom:16px;z-index:99999;display:flex;gap:8px">
+  <button id="woiwoi-music-toggle" type="button" style="display:none;padding:11px 16px;border:0;border-radius:30px;background:#854f5b;color:white;font:600 14px sans-serif">♫ Play music</button>
+  <button id="woiwoi-sound-toggle" type="button" style="display:none;padding:11px 16px;border:0;border-radius:30px;background:#854f5b;color:white;font:600 14px sans-serif" aria-pressed="true">Sound on</button>
+</div>
+<script>
+(function () {
+  const config = __CONFIG__;
+  const musicButton = document.getElementById('woiwoi-music-toggle');
+  const soundButton = document.getElementById('woiwoi-sound-toggle');
+  let soundOn = true;
+  let audioContext = null;
+  let music = null;
+
+  async function record(eventType, question, answer) {
+    if (!config.tracking) return;
+    try {
+      await fetch('/api/surprise/' + config.shareId + '/responses', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          event_type: eventType,
+          question: question,
+          answer: answer
+        }),
+        keepalive: true
+      });
+    } catch (error) {
+      console.warn('Could not save recipient response', error);
+    }
+  }
+
+  function chime() {
+    if (!soundOn || !config.effects) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      audioContext = audioContext || new AudioContextClass();
+      if (audioContext.state === 'suspended') audioContext.resume();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(660, audioContext.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.07, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.22);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.23);
+    } catch (error) {}
+  }
+
+  if (config.music) {
+    music = document.createElement('audio');
+    music.src = config.music;
+    music.loop = true;
+    music.preload = 'none';
+    musicButton.style.display = 'inline-block';
+    musicButton.addEventListener('click', async function () {
+      try {
+        if (music.paused) {
+          await music.play();
+          musicButton.textContent = '♫ Pause music';
+        } else {
+          music.pause();
+          musicButton.textContent = '♫ Play music';
+        }
+      } catch (error) {
+        musicButton.textContent = 'Tap to play music';
+      }
+    });
+  }
+
+  if (config.effects) {
+    soundButton.style.display = 'inline-block';
+    soundButton.addEventListener('click', function () {
+      soundOn = !soundOn;
+      soundButton.textContent = soundOn ? 'Sound on' : 'Sound off';
+      soundButton.setAttribute('aria-pressed', String(soundOn));
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest('.quiz-opt, .envelope-card, .flip-card, #confirm-btn, #gift-box');
+    if (!button) return;
+
+    let type = '';
+    let question = '';
+    let answer = '';
+
+    if (button.matches('.quiz-opt')) {
+      type = 'quiz_choice';
+      question = document.getElementById('q-text')?.innerText || 'Couple quiz';
+      answer = button.innerText.trim();
+    } else if (button.matches('.envelope-card')) {
+      type = 'envelope_choice';
+      question = 'Mystery envelope selection';
+      const revealed = button.querySelector('.env-title');
+      answer = revealed?.innerText.trim() || button.querySelector('.env-sealed')?.innerText.trim() || 'Envelope selected';
+    } else if (button.matches('.flip-card')) {
+      type = 'flip_card';
+      question = 'Mystery card opened';
+      const cards = Array.from(document.querySelectorAll('.flip-card'));
+      answer = 'Card ' + (cards.indexOf(button) + 1);
+      const back = button.querySelector('.flip-back');
+      if (back) answer += ': ' + back.innerText.trim();
+    } else if (button.id === 'confirm-btn') {
+      type = 'date_confirmation';
+      question = 'Date invitation';
+      answer = 'Date confirmed';
+    } else if (button.id === 'gift-box') {
+      type = 'gift_opened';
+      question = 'Gift opening';
+      answer = 'Gift opened';
+    }
+
+    if (type) record(type, question, answer);
+    chime();
+  });
+})();
+</script>
+"""
+
+
+if __name__ == "__main__":
+    init_db()
+    print(f"WOIWOI running at http://127.0.0.1:{PORT}", flush=True)
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+ENABLE_BACKGROUND_MUSIC = True
+MUSIC_URL = "/static/romantic.mp3"
