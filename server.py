@@ -1,6 +1,6 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 import base64
 import hashlib
 import hmac
@@ -30,7 +30,9 @@ ENABLE_RESPONSE_TRACKING = os.getenv("ENABLE_RESPONSE_TRACKING", "true").lower()
 ENABLE_RESPONSE_DASHBOARD = os.getenv("ENABLE_RESPONSE_DASHBOARD", "true").lower() == "true"
 ENABLE_BACKGROUND_MUSIC = os.getenv("ENABLE_BACKGROUND_MUSIC", "true").lower() == "true"
 ENABLE_SOUND_EFFECTS = os.getenv("ENABLE_SOUND_EFFECTS", "true").lower() == "true"
-MUSIC_URL = os.getenv("MUSIC_URL", "").strip()
+MUSIC_URL = os.getenv("MUSIC_URL", "").strip() or (
+    "/static/romantic.mp3" if (ROOT / "static" / "romantic.mp3").is_file() else ""
+)
 LIMIT = 24_000_000
 RESPONSE_TYPES = {
     "gift_opened", "envelope_choice", "quiz_choice",
@@ -102,13 +104,15 @@ class Handler(BaseHTTPRequestHandler):
     def send_json(self, code, body):
         self.send_bytes(code, json.dumps(body).encode("utf-8"), "application/json; charset=utf-8")
 
-    def send_bytes(self, code, data, content_type):
+    def send_bytes(self, code, data, content_type, headers=None):
         self.send_response(code)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
+        for key, value in (headers or {}).items():
+            self.send_header(key, value)
         self.end_headers()
         self.wfile.write(data)
 
@@ -151,17 +155,30 @@ class Handler(BaseHTTPRequestHandler):
                 "music_url": MUSIC_URL if ENABLE_BACKGROUND_MUSIC else ""
             })
 
-        static_match = re.fullmatch(r"/static/(.+)", self.path)
+        static_match = re.fullmatch(r"/static/(.+)", urlsplit(self.path).path)
         if static_match:
             relative = unquote(static_match.group(1))
             static_root = (ROOT / "static").resolve()
             target = (static_root / relative).resolve()
             if static_root not in target.parents or not target.is_file():
                 return self.send_json(404, {"error": "Static file not found"})
-            return self.send_bytes(
-                200, target.read_bytes(),
-                mimetypes.guess_type(str(target))[0] or "application/octet-stream"
-            )
+            data = target.read_bytes()
+            content_type = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+            if target.suffix.lower() == ".mp3":
+                content_type = "audio/mpeg"
+            headers = {"Accept-Ranges": "bytes"}
+            byte_range = re.fullmatch(r"bytes=([0-9]{0,20})-([0-9]{0,20})", self.headers.get("Range", ""))
+            if byte_range and any(byte_range.groups()):
+                first, last = byte_range.groups()
+                size = len(data)
+                start = int(first) if first else max(0, size - int(last))
+                end = min(int(last), size - 1) if first and last else size - 1
+                if start > end or start >= size:
+                    headers["Content-Range"] = f"bytes */{size}"
+                    return self.send_bytes(416, b"", content_type, headers)
+                headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+                return self.send_bytes(206, data[start:end + 1], content_type, headers)
+            return self.send_bytes(200, data, content_type, headers)
 
         match = re.fullmatch(r"/api/surprise/([0-9a-f]{32})/responses", self.path)
         if match:
@@ -354,6 +371,7 @@ RECIPIENT_SCRIPT = r"""
     music.src = config.music;
     music.loop = true;
     music.preload = 'none';
+    document.body.appendChild(music);
     musicButton.style.display = 'inline-block';
     musicButton.addEventListener('click', async function () {
       try {
@@ -365,7 +383,7 @@ RECIPIENT_SCRIPT = r"""
           musicButton.textContent = '♫ Play music';
         }
       } catch (error) {
-        musicButton.textContent = 'Tap to play music';
+        musicButton.textContent = '♫ Retry music';
       }
     });
   }
@@ -427,5 +445,3 @@ if __name__ == "__main__":
     init_db()
     print(f"WOIWOI running at http://127.0.0.1:{PORT}", flush=True)
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
-ENABLE_BACKGROUND_MUSIC = True
-MUSIC_URL = "/static/romantic.mp3"

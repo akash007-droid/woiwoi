@@ -17,7 +17,7 @@ The compiled templates and schema ship ready to run. To regenerate after editing
 2. In this folder run `python -m venv .venv` and activate it.
 3. Run `pip install -r requirements.txt`.
 4. Copy `.env.example` to `.env` and adjust settings.
-5. Add an MP3 you own or are licensed to use as `static/romantic.mp3`, then set `MUSIC_URL=/static/romantic.mp3` in `.env`.
+5. The server uses the included `static/romantic.mp3` by default. Tap **Play music** on a recipient page to start playback. You can set `MUSIC_URL` to use a different licensed track. Playback stops when a page navigates; tap Play on the next page to restart it.
 6. Run `python server.py` and open `http://127.0.0.1:8000`.
 
 The recipient can submit envelope selections, quiz answers, flip-card opens,
@@ -41,3 +41,13 @@ Environment settings. Mount a persistent disk at `/var/data` and set
 The existing surprise database is not included in this source archive. Keep
 your existing `surprises.sqlite3` backup if you have saved surprises you need
 to preserve. The server creates the response table automatically at startup.
+
+## Recipient links that stop working
+
+Recipient IDs have no expiration timer. Open Sender Studio on your permanent
+HTTPS domain before copying the link; the editor uses the domain in your
+address bar, so a temporary preview address produces a temporary share URL.
+The same SQLite database must be available after restarts and redeployments.
+If you move hosts, migrate a backup of that database and copy the recipient
+link again on the new domain. If the saved record is gone and you have no
+backup, create a new surprise and share its new link.
